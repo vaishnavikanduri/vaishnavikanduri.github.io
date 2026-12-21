@@ -50,6 +50,7 @@
     button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
     .container { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; }
 
+    /* Page header (portfolio-themed) */
     .resume-header {
       padding: 2.5rem 0 1.5rem;
       border-bottom: 1px solid var(--line);
@@ -77,6 +78,7 @@
       letter-spacing: 0.03em;
     }
 
+    /* Action buttons (portfolio-themed) */
     .actions {
       display: flex; gap: 0.75rem; flex-wrap: wrap;
       padding: 1.75rem 0;
@@ -105,172 +107,169 @@
       background: var(--accent-hi); border-color: var(--accent-hi); color: var(--bg);
     }
 
-    /* CV document */
+    /* =========================================================
+       CV DOCUMENT — traditional white-paper look
+       Deliberately uses direct values (not theme variables)
+       so it stays the same in both dark and light mode.
+       ========================================================= */
     .cv-doc {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 2.5rem 2.25rem;
+      background: #ffffff;
+      color: #1a1a1a;
+      font-family: 'Times New Roman', Times, serif;
+      border-radius: 4px;
+      padding: 3.5rem 3rem;
       margin-bottom: 3rem;
+      box-shadow: 0 10px 40px -10px rgba(0,0,0,0.3);
+      font-size: 10.5pt;
+      line-height: 1.4;
     }
 
     .cv-header {
       text-align: center;
-      padding-bottom: 1.75rem;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 2rem;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.25rem;
     }
     .cv-name {
-      font-family: 'Fraunces', serif;
-      font-weight: 600;
-      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-      letter-spacing: -0.02em;
-      margin-bottom: 0.4rem;
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: 700;
+      font-size: 22pt;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.25rem;
+      color: #000;
     }
     .cv-role {
-      font-family: 'Fraunces', serif;
-      font-weight: 400;
-      font-style: italic;
-      font-size: clamp(1rem, 2vw, 1.2rem);
-      color: var(--accent);
-      margin-bottom: 1rem;
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: 700;
+      font-size: 12pt;
+      color: #000;
+      margin-bottom: 0.5rem;
     }
     .cv-contact {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.8;
-      letter-spacing: 0.02em;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 10pt;
+      color: #333;
+      line-height: 1.5;
     }
-    .cv-contact a { color: inherit; border-bottom: 1px dashed var(--line-strong); transition: color 0.2s ease; }
-    .cv-contact a:hover { color: var(--accent); border-color: var(--accent); }
-    .cv-contact .sep { color: var(--soft); margin: 0 0.4rem; }
+    .cv-contact a { color: #0563c1; text-decoration: underline; }
+    .cv-contact .sep { margin: 0 0.3rem; color: #555; }
 
-    .cv-section { margin-bottom: 2rem; }
+    .cv-section { margin-bottom: 1.1rem; }
     .cv-section:last-child { margin-bottom: 0; }
 
     .cv-section-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--accent);
-      letter-spacing: 0.18em;
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: 700;
+      font-size: 11.5pt;
+      color: #000;
       text-transform: uppercase;
-      margin-bottom: 1.25rem;
-      padding-bottom: 0.6rem;
-      border-bottom: 1px solid var(--line);
+      letter-spacing: 0.02em;
+      padding-bottom: 0.2rem;
+      border-bottom: 1px solid #333;
+      margin-bottom: 0.7rem;
     }
 
     .cv-para {
-      font-size: 0.95rem;
-      color: var(--muted);
-      line-height: 1.7;
+      font-size: 10.5pt;
+      color: #1a1a1a;
+      line-height: 1.5;
+      text-align: justify;
     }
 
-    .cv-entry { margin-bottom: 1.5rem; }
+    .cv-entry { margin-bottom: 0.9rem; }
     .cv-entry:last-child { margin-bottom: 0; }
 
     .cv-entry-head {
       display: flex; justify-content: space-between;
       align-items: baseline; gap: 1rem; flex-wrap: wrap;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.1rem;
     }
     .cv-entry-title {
-      font-family: 'Fraunces', serif;
-      font-weight: 500;
-      font-size: 1.1rem;
-      color: var(--text);
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: 700;
+      font-size: 11pt;
+      color: #000;
     }
     .cv-entry-date {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--soft);
-      letter-spacing: 0.03em;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 10pt;
+      color: #333;
+      font-style: italic;
     }
     .cv-entry-sub {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 0.5rem;
+      font-size: 10pt;
+      color: #333;
+      margin-bottom: 0.3rem;
+      font-style: italic;
     }
     .cv-entry-tech {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--accent);
-      letter-spacing: 0.02em;
-      margin-bottom: 0.75rem;
-    }
-    .cv-project-title {
-      font-family: 'Fraunces', serif;
-      font-weight: 500;
-      font-size: 1rem;
-      color: var(--text);
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 10pt;
+      color: #333;
       margin-bottom: 0.3rem;
     }
+    .cv-project-title {
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: 700;
+      font-size: 11pt;
+      color: #000;
+      margin-bottom: 0.2rem;
+    }
     .cv-project-title .meta {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--accent);
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      margin-left: 0.5rem;
+      font-weight: 400;
+      font-style: italic;
+      font-size: 10pt;
+      color: #333;
+      margin-left: 0.3rem;
     }
 
     .cv-bullets { list-style: none; padding: 0; }
     .cv-bullets li {
-      font-size: 0.88rem;
-      color: var(--muted);
-      padding-left: 1.3rem;
+      font-size: 10.5pt;
+      color: #1a1a1a;
+      padding-left: 1.2rem;
       position: relative;
-      margin-bottom: 0.45rem;
-      line-height: 1.6;
+      margin-bottom: 0.3rem;
+      line-height: 1.45;
+      text-align: justify;
     }
     .cv-bullets li:last-child { margin-bottom: 0; }
     .cv-bullets li::before {
-      content: "→";
+      content: "•";
       position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 500;
+      left: 0.3rem;
+      color: #1a1a1a;
+      font-weight: 700;
     }
 
     .cv-skills-row {
       display: flex;
-      gap: 0.75rem;
-      margin-bottom: 0.7rem;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
       align-items: baseline;
       flex-wrap: wrap;
     }
     .cv-skills-row:last-child { margin-bottom: 0; }
     .cv-skills-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--accent);
-      letter-spacing: 0.04em;
-      font-weight: 500;
-      min-width: 170px;
+      font-weight: 700;
+      font-size: 10.5pt;
+      color: #000;
+      min-width: 190px;
     }
     .cv-skills-value {
-      font-size: 0.88rem;
-      color: var(--muted);
+      font-size: 10.5pt;
+      color: #1a1a1a;
       flex: 1;
-      line-height: 1.55;
+      line-height: 1.45;
     }
 
     .cv-langs {
       display: flex;
       gap: 2rem;
       flex-wrap: wrap;
+      font-size: 10.5pt;
     }
-    .cv-lang {
-      font-size: 0.9rem;
-      color: var(--text);
-    }
-    .cv-lang .lvl {
-      color: var(--soft);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      margin-left: 0.3rem;
-    }
+    .cv-lang { color: #1a1a1a; }
+    .cv-lang .lvl { color: #333; font-style: italic; margin-left: 0.2rem; }
 
     /* Theme toggle */
     .theme-toggle {
@@ -312,7 +311,7 @@
     .footer a { color: var(--accent); }
 
     @media (max-width: 640px) {
-      .cv-doc { padding: 1.5rem 1.25rem; }
+      .cv-doc { padding: 1.75rem 1.25rem; font-size: 10pt; }
       .actions { gap: 0.5rem; }
       .action-btn { padding: 0.65rem 1rem; font-size: 0.82rem; }
       .cv-skills-label { min-width: 100%; }
@@ -365,36 +364,35 @@
     <article class="cv-doc">
 
       <header class="cv-header">
-        <h2 class="cv-name">Vaishnavi Kanduri</h2>
-        <p class="cv-role">AI Engineer · MSc Artificial Intelligence</p>
+        <h2 class="cv-name">VAISHNAVI KANDURI</h2>
+        <p class="cv-role">AI Engineer | MSc Artificial Intelligence</p>
         <p class="cv-contact">
-          <a href="mailto:kanduri3011@gmail.com">kanduri3011@gmail.com</a><span class="sep">·</span>
-          <a href="mailto:vaishnavikanduri30@gmail.com">vaishnavikanduri30@gmail.com</a><span class="sep">·</span>
-          +44 7375 111330<span class="sep">·</span>
-          London, United Kingdom<br>
+          <a href="mailto:kanduri3011@gmail.com">kanduri3011@gmail.com</a><span class="sep">|</span>
+          <a href="mailto:vaishnavikanduri30@gmail.com">vaishnavikanduri30@gmail.com</a><span class="sep">|</span>
+          +44 7375111330<span class="sep">|</span>
+          London, United Kingdom<span class="sep">|</span>
           <a href="https://github.com/vaishnavikanduri" target="_blank" rel="noopener">github.com/vaishnavikanduri</a>
         </p>
       </header>
 
       <section class="cv-section">
-        <h3 class="cv-section-title">// Professional summary</h3>
+        <h3 class="cv-section-title">Professional Summary</h3>
         <p class="cv-para">
           Artificial Intelligence postgraduate specialising in AI, Machine Learning, Deep Learning and LLM applications with a focus on model evaluation and data quality. Experienced in designing, training and evaluating models in Python and PyTorch across images, audio and multimodal data, from data preprocessing through controlled experiments to held-out testing. Skilled in finding why models fail, improving datasets and building grounded LLM-based applications and end-to-end ML workflows, from data preparation through model development to evaluation, turning complex data into reliable, working AI solutions.
         </p>
       </section>
 
       <section class="cv-section">
-        <h3 class="cv-section-title">// Experience</h3>
+        <h3 class="cv-section-title">Experience</h3>
         <div class="cv-entry">
           <div class="cv-entry-head">
-            <span class="cv-entry-title">AI Intern · Namo IT Solutions</span>
-            <span class="cv-entry-date">Jan 2026 – Present · London, UK</span>
+            <span class="cv-entry-title">AI INTERN | NAMO IT SOLUTIONS, London, United Kingdom</span>
+            <span class="cv-entry-date">January 2026 – Present</span>
           </div>
           <p class="cv-entry-sub">AI System Development</p>
-          <p class="cv-project-title">Sales Data Analysis &amp; LLM Agent</p>
-          <p class="cv-entry-tech">Python · Pandas · scikit-learn · Ollama · Streamlit</p>
+          <p class="cv-project-title">SALES DATA ANALYSIS &amp; LLM AGENT <span class="meta">| Python | Pandas | scikit-learn | Ollama | Streamlit</span></p>
           <ul class="cv-bullets">
-            <li>Developed a local LLM agent that answers business questions through function-calling with structured outputs — all figures computed in code rather than generated by the model, with validation checks and conversation memory so the agent catches faulty outputs and handles follow-up questions in context.</li>
+            <li>Developed a local LLM agent that answers business questions through function-calling with structured outputs, with all figures computed in code rather than generated by the model, plus validation checks and conversation memory so the agent catches faulty outputs and handles follow-up questions in context.</li>
             <li>Designed and delivered an end-to-end sales analytics system applying Decision Trees to predict order profitability and K-Means to group customers into 4 segments, turning raw sales data into clear business insights.</li>
             <li>Conducted comprehensive exploratory data analysis to identify peak sales periods, regional performance, and customer purchasing patterns, and built a SARIMAX model to forecast monthly sales for demand planning.</li>
           </ul>
@@ -402,29 +400,29 @@
       </section>
 
       <section class="cv-section">
-        <h3 class="cv-section-title">// Projects</h3>
+        <h3 class="cv-section-title">Projects</h3>
 
         <div class="cv-entry">
-          <p class="cv-project-title">Automated Intracranial Aneurysm Segmentation <span class="meta">· MSc dissertation</span></p>
+          <p class="cv-project-title">AUTOMATED INTRACRANIAL ANEURYSM SEGMENTATION <span class="meta">— MSc Dissertation</span></p>
           <ul class="cv-bullets">
             <li>Built a 3D U-Net (16.5M parameters) from scratch with instance normalisation, trained with a combined Dice and binary cross-entropy loss to handle extreme class imbalance in CT and MR angiography (TopAneu 2026 challenge).</li>
-            <li>Split the data at patient level to prevent leakage and reached a test Dice of 0.62 (95% CI 0.51–0.72), opening the test set only once.</li>
-            <li>Tested focal loss and positive-class weighting against the baseline and found no improvement; a 2×2 factorial experiment then showed that narrowing the field of view raised Dice by 0.13, while finer voxel resolution slightly reduced it.</li>
+            <li>Split the data at patient level to prevent leakage and reached a test Dice of 0.62 (95% CI 0.51 to 0.72), opening the test set only once.</li>
+            <li>Tested focal loss and positive-class weighting against the baseline and found no improvement; a 2 × 2 factorial experiment then showed that narrowing the field of view raised Dice by 0.13, while finer voxel resolution slightly reduced it.</li>
             <li>Traced and fixed a connected-component labelling error in pre-processing that had created three aneurysms absent from the source labels.</li>
           </ul>
         </div>
 
         <div class="cv-entry">
-          <p class="cv-project-title">Multi-Modal Flood Detection <span class="meta">· SEN12FLOOD</span></p>
+          <p class="cv-project-title">MULTI-MODAL FLOOD DETECTION <span class="meta">— SEN12FLOOD</span></p>
           <ul class="cv-bullets">
             <li>Developed a deep learning pipeline for binary flood detection on the SEN12FLOOD dataset, combining Sentinel-1 SAR and Sentinel-2 optical satellite imagery.</li>
             <li>Designed and evaluated four ResNet50-based architectures including an optical model, two SAR variants and a dual-branch fusion model with attention.</li>
-            <li>Used Python, PyTorch, and rasterio to build a GPU-accelerated training pipeline with mixed precision, class-weighted loss and early stopping, evaluated using ROC-AUC and Cohen's kappa.</li>
+            <li>Used Python, PyTorch, and rasterio to build a GPU-accelerated training pipeline with mixed precision, class-weighted loss and early stopping evaluated using ROC-AUC, and Cohen's kappa.</li>
           </ul>
         </div>
 
         <div class="cv-entry">
-          <p class="cv-project-title">Predictive Analysis for Career Selection</p>
+          <p class="cv-project-title">PREDICTIVE ANALYSIS FOR CAREER SELECTION</p>
           <ul class="cv-bullets">
             <li>Trained a Naïve Bayes model on around 7,000 expert-labelled resumes using Hadoop MapReduce to process large volumes of text data.</li>
             <li>Prioritised a low false-positive rate over overall accuracy, because wrongly rejecting an employable candidate means a good applicant is never reviewed; held back 500 resumes as a separate test set.</li>
@@ -432,89 +430,79 @@
         </div>
 
         <div class="cv-entry">
-          <p class="cv-project-title">Music Genre Classification using Deep Learning</p>
+          <p class="cv-project-title">MUSIC GENRE CLASSIFICATION USING DEEP LEARNING</p>
           <ul class="cv-bullets">
             <li>Designed and benchmarked six deep learning architectures (FC, CNN, CNN with Batch Normalization, CNN with RMSProp, LSTM and LSTM with GAN) for 10-class music genre classification on the GTZAN dataset.</li>
             <li>Built dual-modality preprocessing pipelines using spectrogram images for CNNs and MFCC features for LSTMs, leveraging Python, Librosa, and PyTorch.</li>
           </ul>
         </div>
-
       </section>
 
       <section class="cv-section">
-        <h3 class="cv-section-title">// Technical skills</h3>
-
+        <h3 class="cv-section-title">Technical Skills</h3>
         <div class="cv-skills-row">
-          <span class="cv-skills-label">AI/ML Engineering</span>
-          <span class="cv-skills-value">Python · TensorFlow · PyTorch · Scikit-learn · XGBoost · NLP · CNNs · LSTMs · U-Nets · ResNet · Supervised &amp; Unsupervised Learning · Predictive Modelling · Time-Series Forecasting</span>
+          <span class="cv-skills-label">AI/ML Engineering:</span>
+          <span class="cv-skills-value">Python, TensorFlow, PyTorch, Scikit-learn, XGBoost, NLP, CNNs, LSTMs, U-Nets, ResNet, Supervised &amp; Unsupervised Learning, Predictive Modelling, Time-Series Forecasting</span>
         </div>
-
         <div class="cv-skills-row">
-          <span class="cv-skills-label">GenAI / LLMs</span>
-          <span class="cv-skills-value">Ollama · function calling · RAG architecture · LangChain · Structured outputs</span>
+          <span class="cv-skills-label">GenAI / LLMs:</span>
+          <span class="cv-skills-value">Ollama, function calling, RAG Architecture, LangChain, Structured Outputs</span>
         </div>
-
         <div class="cv-skills-row">
-          <span class="cv-skills-label">Deployment &amp; Integration</span>
-          <span class="cv-skills-value">End-to-end ML pipelines · Flask deployment · Semantic search · Speech-to-text / TTS integration</span>
+          <span class="cv-skills-label">Deployment &amp; Integration:</span>
+          <span class="cv-skills-value">End-to-End ML Pipelines, Flask Deployment, Semantic Search, Speech-to-text/TTS Integration</span>
         </div>
-
         <div class="cv-skills-row">
-          <span class="cv-skills-label">Data Analytics &amp; Viz</span>
-          <span class="cv-skills-value">EDA · Data mining · Matplotlib · Feature engineering · Dashboard development · Power BI</span>
+          <span class="cv-skills-label">Data Analytics &amp; Viz:</span>
+          <span class="cv-skills-value">EDA, Data Mining, Matplotlib, Feature Engineering, Dashboard Development, Power BI</span>
         </div>
-
         <div class="cv-skills-row">
-          <span class="cv-skills-label">Governance &amp; Docs</span>
-          <span class="cv-skills-value">Data integrity &amp; security standards · Workflow documentation · Stakeholder reporting</span>
+          <span class="cv-skills-label">Governance &amp; Docs:</span>
+          <span class="cv-skills-value">Data Integrity &amp; Security Standards, Workflow Documentation, Stakeholder Reporting</span>
         </div>
-
         <div class="cv-skills-row">
-          <span class="cv-skills-label">Programming</span>
-          <span class="cv-skills-value">Python · C · SQL · JavaScript · HTML</span>
+          <span class="cv-skills-label">Programming:</span>
+          <span class="cv-skills-value">Python, C, SQL, JavaScript, HTML</span>
         </div>
-
         <div class="cv-skills-row">
-          <span class="cv-skills-label">Professional</span>
-          <span class="cv-skills-value">Analytical thinking · Structured problem-solving · Stakeholder communication · Teamwork · Workflow documentation</span>
+          <span class="cv-skills-label">Professional:</span>
+          <span class="cv-skills-value">Analytical Thinking, Structured problem-solving, Stakeholder communication, Teamwork, Workflow Documentation</span>
         </div>
       </section>
 
       <section class="cv-section">
-        <h3 class="cv-section-title">// Education</h3>
-
+        <h3 class="cv-section-title">Education</h3>
         <div class="cv-entry">
           <div class="cv-entry-head">
             <span class="cv-entry-title">Master of Science in Artificial Intelligence</span>
-            <span class="cv-entry-date">2025 – 2026 · Merit</span>
+            <span class="cv-entry-date">2025 – 2026 | Merit</span>
           </div>
-          <p class="cv-entry-sub">University of Southampton, United Kingdom</p>
+          <p class="cv-entry-sub">University of Southampton, Southampton, United Kingdom</p>
         </div>
-
         <div class="cv-entry">
           <div class="cv-entry-head">
             <span class="cv-entry-title">Bachelor of Technology in Computer Science Engineering (AI &amp; ML)</span>
-            <span class="cv-entry-date">2020 – 2024 · First Class</span>
+            <span class="cv-entry-date">2020 – 2024 | First Class</span>
           </div>
           <p class="cv-entry-sub">Vignana Bharathi Institute of Technology, Ghatkesar, Hyderabad</p>
         </div>
       </section>
 
       <section class="cv-section">
-        <h3 class="cv-section-title">// Certifications</h3>
+        <h3 class="cv-section-title">Certifications</h3>
         <ul class="cv-bullets">
-          <li>McKinsey.org Forward Program — April 2026</li>
-          <li>Natural Language Processing 101 — Infosys SpringBoard, March 2023</li>
-          <li>Introduction to Data Visualization — Infosys SpringBoard, January 2022</li>
+          <li>McKinsey.org Forward Program [April 2026]</li>
+          <li>Natural Language Processing 101 — Infosys SpringBoard [March 2023]</li>
+          <li>Introduction to Data Visualization — Infosys SpringBoard [January 2022]</li>
         </ul>
       </section>
 
       <section class="cv-section">
-        <h3 class="cv-section-title">// Languages</h3>
+        <h3 class="cv-section-title">Languages</h3>
         <div class="cv-langs">
-          <span class="cv-lang">English <span class="lvl">· Fluent</span></span>
-          <span class="cv-lang">Hindi <span class="lvl">· Fluent</span></span>
-          <span class="cv-lang">Telugu <span class="lvl">· Fluent / Native</span></span>
+          <span class="cv-lang">English <span class="lvl">(Fluent)</span></span>
+          <span class="cv-lang">Hindi <span class="lvl">(Fluent)</span></span>
+          <span class="cv-lang">Telugu <span class="lvl">(Fluent/Native)</span></span>
         </div>
       </section>
 
@@ -565,3 +553,4 @@
   </script>
 
 </body>
+</html>
