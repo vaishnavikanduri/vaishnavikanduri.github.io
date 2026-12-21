@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume — Vaishnavi Kanduri</title>
+  <meta name="description" content="Resume / CV of Vaishnavi Kanduri — MSc AI Graduate, University of Southampton." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0A1428;
+      --surface: #131F38;
+      --surface-2: #1B2A47;
+      --line: #2A3A5C;
+      --line-strong: #3D5278;
+      --text: #E5EAF2;
+      --muted: #8B95A8;
+      --soft: #5E6A82;
+      --accent: #4A90E2;
+      --accent-hi: #6BA8F0;
+    }
+    body.light {
+      --bg: #E8EFFA;
+      --surface: #FFFFFF;
+      --surface-2: #DCE6F5;
+      --line: #BFCEE5;
+      --line-strong: #9CB0CF;
+      --text: #0A1A35;
+      --muted: #34425E;
+      --soft: #5D6B85;
+      --accent: #1E5BC6;
+      --accent-hi: #2E73E2;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+
+    .resume-header {
+      padding: 2.5rem 0 1.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .back-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color 0.2s ease;
+      margin-bottom: 1.5rem;
+    }
+    .back-link:hover { color: var(--accent); }
+    .resume-title {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      letter-spacing: -0.015em;
+      margin-bottom: 0.5rem;
+    }
+    .resume-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 2rem;
+    }
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--text);
+      transition: all 0.2s ease;
+    }
+    .action-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .action-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+    }
+    .action-btn.primary:hover {
+      background: var(--accent-hi);
+      border-color: var(--accent-hi);
+      color: var(--bg);
+    }
+
+    .pdf-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.5rem;
+      margin-bottom: 3rem;
+    }
+    .pdf-viewer {
+      width: 100%;
+      height: 85vh;
+      min-height: 600px;
+      border: none;
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      width: 36px; height: 36px;
+      border: 1px solid var(--line); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.2s ease;
+      color: var(--accent);
+      background: var(--bg);
+      z-index: 100;
+    }
+    .theme-toggle:hover { border-color: var(--accent); }
+
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--accent);
+      color: var(--bg);
+      padding: 0.75rem 1.25rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: 0 10px 30px -10px rgba(0,0,0,0.3);
+      opacity: 0;
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 1.5rem 0;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--soft);
+    }
+    .footer a { color: var(--accent); }
+
+    @media (max-width: 640px) {
+      .pdf-viewer { height: 70vh; min-height: 500px; }
+      .actions { gap: 0.5rem; }
+      .action-btn { padding: 0.65rem 1rem; font-size: 0.82rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+    <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </svg>
+  </button>
+
+  <main class="container">
+
+    <header class="resume-header">
+      <a href="index.html" class="back-link">← Back to portfolio</a>
+      <h1 class="resume-title">Resume</h1>
+      <p class="resume-sub">Vaishnavi Kanduri · MSc AI Graduate · University of Southampton</p>
+    </header>
+
+    <div class="actions">
+      <a href="vaishnavi_kanduri_cv.pdf" download class="action-btn primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Download PDF
+      </a>
+      <a href="vaishnavi_kanduri_cv.pdf" target="_blank" rel="noopener" class="action-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          <polyline points="15 3 21 3 21 9"/>
+          <line x1="10" y1="14" x2="21" y2="3"/>
+        </svg>
+        Open in new tab
+      </a>
+      <button class="action-btn" id="copyBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        Copy link
+      </button>
+    </div>
+
+    <div class="pdf-wrap">
+      <iframe src="vaishnavi_kanduri_cv.pdf" class="pdf-viewer" title="Vaishnavi Kanduri — CV"></iframe>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      © <span id="year"></span> Vaishnavi Kanduri · <a href="index.html">back to portfolio</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Link copied to clipboard</div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const toggle = document.getElementById('themeToggle');
+    const icon = document.getElementById('themeIcon');
+    const sunIcon = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+    const moonIcon = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+
+    function applyTheme(theme) {
+      if (theme === 'light') { document.body.classList.add('light'); icon.innerHTML = moonIcon; }
+      else { document.body.classList.remove('light'); icon.innerHTML = sunIcon; }
+    }
+    const saved = localStorage.getItem('theme') || 'dark';
+    applyTheme(saved);
+
+    toggle.addEventListener('click', () => {
+      const next = document.body.classList.contains('light') ? 'dark' : 'light';
+      localStorage.setItem('theme', next);
+      applyTheme(next);
+    });
+
+    const copyBtn = document.getElementById('copyBtn');
+    const toast = document.getElementById('toast');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2000);
+      } catch (err) {
+        alert('Copy failed. URL: ' + window.location.href);
+      }
+    });
+  </script>
+
+</body>
+</html>
