@@ -1,556 +1,115 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Resume — Vaishnavi Kanduri</title>
-  <meta name="description" content="Resume / CV of Vaishnavi Kanduri — AI Engineer, MSc Artificial Intelligence, University of Southampton." />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #0A1428;
-      --surface: #131F38;
-      --surface-2: #1B2A47;
-      --line: #2A3A5C;
-      --line-strong: #3D5278;
-      --text: #E5EAF2;
-      --muted: #8B95A8;
-      --soft: #5E6A82;
-      --accent: #4A90E2;
-      --accent-hi: #6BA8F0;
-    }
-    body.light {
-      --bg: #E8EFFA;
-      --surface: #FFFFFF;
-      --surface-2: #DCE6F5;
-      --line: #BFCEE5;
-      --line-strong: #9CB0CF;
-      --text: #0A1A35;
-      --muted: #34425E;
-      --soft: #5D6B85;
-      --accent: #1E5BC6;
-      --accent-hi: #2E73E2;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
-      transition: background 0.3s ease, color 0.3s ease;
-    }
-    a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
-    .container { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; }
-
-    /* Page header (portfolio-themed) */
-    .resume-header {
-      padding: 2.5rem 0 1.5rem;
-      border-bottom: 1px solid var(--line);
-    }
-    .back-link {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      color: var(--muted);
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      transition: color 0.2s ease;
-      margin-bottom: 1.5rem;
-    }
-    .back-link:hover { color: var(--accent); }
-    .resume-title {
-      font-family: 'Fraunces', serif;
-      font-weight: 500;
-      font-size: clamp(2rem, 4vw, 2.75rem);
-      letter-spacing: -0.015em;
-      margin-bottom: 0.5rem;
-    }
-    .resume-sub {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      color: var(--muted);
-      letter-spacing: 0.03em;
-    }
-
-    /* Action buttons (portfolio-themed) */
-    .actions {
-      display: flex; gap: 0.75rem; flex-wrap: wrap;
-      padding: 1.75rem 0;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 2.5rem;
-    }
-    .action-btn {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.75rem 1.25rem;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--text);
-      transition: all 0.2s ease;
-    }
-    .action-btn:hover {
-      border-color: var(--accent); color: var(--accent);
-      transform: translateY(-1px);
-    }
-    .action-btn.primary {
-      background: var(--accent); border-color: var(--accent); color: var(--bg);
-    }
-    .action-btn.primary:hover {
-      background: var(--accent-hi); border-color: var(--accent-hi); color: var(--bg);
-    }
-
-    /* =========================================================
-       CV DOCUMENT — traditional white-paper look
-       Deliberately uses direct values (not theme variables)
-       so it stays the same in both dark and light mode.
-       ========================================================= */
-    .cv-doc {
-      background: #ffffff;
-      color: #1a1a1a;
-      font-family: 'Times New Roman', Times, serif;
-      border-radius: 4px;
-      padding: 3.5rem 3rem;
-      margin-bottom: 3rem;
-      box-shadow: 0 10px 40px -10px rgba(0,0,0,0.3);
-      font-size: 10.5pt;
-      line-height: 1.4;
-    }
-
-    .cv-header {
-      text-align: center;
-      padding-bottom: 0.5rem;
-      margin-bottom: 1.25rem;
-    }
-    .cv-name {
-      font-family: 'Times New Roman', Times, serif;
-      font-weight: 700;
-      font-size: 22pt;
-      letter-spacing: 0.02em;
-      margin-bottom: 0.25rem;
-      color: #000;
-    }
-    .cv-role {
-      font-family: 'Times New Roman', Times, serif;
-      font-weight: 700;
-      font-size: 12pt;
-      color: #000;
-      margin-bottom: 0.5rem;
-    }
-    .cv-contact {
-      font-family: 'Times New Roman', Times, serif;
-      font-size: 10pt;
-      color: #333;
-      line-height: 1.5;
-    }
-    .cv-contact a { color: #0563c1; text-decoration: underline; }
-    .cv-contact .sep { margin: 0 0.3rem; color: #555; }
-
-    .cv-section { margin-bottom: 1.1rem; }
-    .cv-section:last-child { margin-bottom: 0; }
-
-    .cv-section-title {
-      font-family: 'Times New Roman', Times, serif;
-      font-weight: 700;
-      font-size: 11.5pt;
-      color: #000;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      padding-bottom: 0.2rem;
-      border-bottom: 1px solid #333;
-      margin-bottom: 0.7rem;
-    }
-
-    .cv-para {
-      font-size: 10.5pt;
-      color: #1a1a1a;
-      line-height: 1.5;
-      text-align: justify;
-    }
-
-    .cv-entry { margin-bottom: 0.9rem; }
-    .cv-entry:last-child { margin-bottom: 0; }
-
-    .cv-entry-head {
-      display: flex; justify-content: space-between;
-      align-items: baseline; gap: 1rem; flex-wrap: wrap;
-      margin-bottom: 0.1rem;
-    }
-    .cv-entry-title {
-      font-family: 'Times New Roman', Times, serif;
-      font-weight: 700;
-      font-size: 11pt;
-      color: #000;
-    }
-    .cv-entry-date {
-      font-family: 'Times New Roman', Times, serif;
-      font-size: 10pt;
-      color: #333;
-      font-style: italic;
-    }
-    .cv-entry-sub {
-      font-size: 10pt;
-      color: #333;
-      margin-bottom: 0.3rem;
-      font-style: italic;
-    }
-    .cv-entry-tech {
-      font-family: 'Times New Roman', Times, serif;
-      font-size: 10pt;
-      color: #333;
-      margin-bottom: 0.3rem;
-    }
-    .cv-project-title {
-      font-family: 'Times New Roman', Times, serif;
-      font-weight: 700;
-      font-size: 11pt;
-      color: #000;
-      margin-bottom: 0.2rem;
-    }
-    .cv-project-title .meta {
-      font-weight: 400;
-      font-style: italic;
-      font-size: 10pt;
-      color: #333;
-      margin-left: 0.3rem;
-    }
-
-    .cv-bullets { list-style: none; padding: 0; }
-    .cv-bullets li {
-      font-size: 10.5pt;
-      color: #1a1a1a;
-      padding-left: 1.2rem;
-      position: relative;
-      margin-bottom: 0.3rem;
-      line-height: 1.45;
-      text-align: justify;
-    }
-    .cv-bullets li:last-child { margin-bottom: 0; }
-    .cv-bullets li::before {
-      content: "•";
-      position: absolute;
-      left: 0.3rem;
-      color: #1a1a1a;
-      font-weight: 700;
-    }
-
-    .cv-skills-row {
-      display: flex;
-      gap: 0.5rem;
-      margin-bottom: 0.35rem;
-      align-items: baseline;
-      flex-wrap: wrap;
-    }
-    .cv-skills-row:last-child { margin-bottom: 0; }
-    .cv-skills-label {
-      font-weight: 700;
-      font-size: 10.5pt;
-      color: #000;
-      min-width: 190px;
-    }
-    .cv-skills-value {
-      font-size: 10.5pt;
-      color: #1a1a1a;
-      flex: 1;
-      line-height: 1.45;
-    }
-
-    .cv-langs {
-      display: flex;
-      gap: 2rem;
-      flex-wrap: wrap;
-      font-size: 10.5pt;
-    }
-    .cv-lang { color: #1a1a1a; }
-    .cv-lang .lvl { color: #333; font-style: italic; margin-left: 0.2rem; }
-
-    /* Theme toggle */
-    .theme-toggle {
-      position: fixed; top: 1rem; right: 1rem;
-      width: 36px; height: 36px;
-      border: 1px solid var(--line); border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      transition: border-color 0.2s ease;
-      color: var(--accent);
-      background: var(--bg);
-      z-index: 100;
-    }
-    .theme-toggle:hover { border-color: var(--accent); }
-
-    /* Toast */
-    .toast {
-      position: fixed; bottom: 2rem; left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: var(--accent); color: var(--bg);
-      padding: 0.75rem 1.25rem;
-      border-radius: 6px;
-      font-size: 0.88rem; font-weight: 500;
-      box-shadow: 0 10px 30px -10px rgba(0,0,0,0.3);
-      opacity: 0;
-      transition: all 0.3s ease;
-      pointer-events: none;
-    }
-    .toast.show {
-      transform: translateX(-50%) translateY(0); opacity: 1;
-    }
-
-    /* Footer */
-    .footer {
-      border-top: 1px solid var(--line);
-      padding: 1.5rem 0; text-align: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem; color: var(--soft);
-    }
-    .footer a { color: var(--accent); }
-
-    @media (max-width: 640px) {
-      .cv-doc { padding: 1.75rem 1.25rem; font-size: 10pt; }
-      .actions { gap: 0.5rem; }
-      .action-btn { padding: 0.65rem 1rem; font-size: 0.82rem; }
-      .cv-skills-label { min-width: 100%; }
-    }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Resume — Vaishnavi Kanduri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A1428;--surface:#131F38;--line:#2A3A5C;--text:#E5EAF2;--muted:#8B95A8;--soft:#5E6A82;--accent:#4A90E2;--accent-hi:#6BA8F0;}
+body.light{--bg:#E8EFFA;--surface:#FFFFFF;--line:#BFCEE5;--text:#0A1A35;--muted:#34425E;--soft:#5D6B85;--accent:#1E5BC6;--accent-hi:#2E73E2;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;transition:background .3s,color .3s;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+.container{max-width:1000px;margin:0 auto;padding:0 1.5rem;}
+.resume-header{padding:2.5rem 0 1.5rem;border-bottom:1px solid var(--line);}
+.back-link{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--muted);display:inline-flex;align-items:center;gap:.4rem;margin-bottom:1.5rem;}
+.back-link:hover{color:var(--accent);}
+.resume-title{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(2rem,4vw,2.75rem);letter-spacing:-.015em;margin-bottom:.5rem;}
+.resume-sub{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--muted);}
+.actions{display:flex;gap:.75rem;flex-wrap:wrap;padding:1.75rem 0;border-bottom:1px solid var(--line);margin-bottom:2.5rem;}
+.action-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.25rem;border-radius:6px;font-size:.88rem;font-weight:500;border:1px solid var(--line);background:transparent;color:var(--text);transition:all .2s;}
+.action-btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px);}
+.action-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg);}
+.action-btn.primary:hover{background:var(--accent-hi);border-color:var(--accent-hi);}
+.cv-doc{background:#fff;color:#1a1a1a;font-family:'Times New Roman',Times,serif;border-radius:4px;padding:3.5rem 3rem;margin-bottom:3rem;box-shadow:0 10px 40px -10px rgba(0,0,0,.3);font-size:10.5pt;line-height:1.4;}
+.cv-header{text-align:center;padding-bottom:.5rem;margin-bottom:1.25rem;}
+.cv-name{font-weight:700;font-size:22pt;letter-spacing:.02em;margin-bottom:.25rem;color:#000;}
+.cv-role{font-weight:700;font-size:12pt;color:#000;margin-bottom:.5rem;}
+.cv-contact{font-size:10pt;color:#333;line-height:1.5;}
+.cv-contact a{color:#0563c1;text-decoration:underline;}
+.cv-contact .sep{margin:0 .3rem;color:#555;}
+.cv-section{margin-bottom:1.1rem;}
+.cv-section-title{font-weight:700;font-size:11.5pt;color:#000;text-transform:uppercase;letter-spacing:.02em;padding-bottom:.2rem;border-bottom:1px solid #333;margin-bottom:.7rem;}
+.cv-para{font-size:10.5pt;color:#1a1a1a;line-height:1.5;text-align:justify;}
+.cv-entry{margin-bottom:.9rem;}
+.cv-entry-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:.1rem;}
+.cv-entry-title{font-weight:700;font-size:11pt;color:#000;}
+.cv-entry-date{font-size:10pt;color:#333;font-style:italic;}
+.cv-entry-sub{font-size:10pt;color:#333;margin-bottom:.3rem;font-style:italic;}
+.cv-project-title{font-weight:700;font-size:11pt;color:#000;margin-bottom:.2rem;}
+.cv-project-title .meta{font-weight:400;font-style:italic;font-size:10pt;color:#333;margin-left:.3rem;}
+.cv-bullets{list-style:none;padding:0;}
+.cv-bullets li{font-size:10.5pt;color:#1a1a1a;padding-left:1.2rem;position:relative;margin-bottom:.3rem;line-height:1.45;text-align:justify;}
+.cv-bullets li::before{content:"•";position:absolute;left:.3rem;color:#1a1a1a;font-weight:700;}
+.cv-skills-row{display:flex;gap:.5rem;margin-bottom:.35rem;align-items:baseline;flex-wrap:wrap;}
+.cv-skills-label{font-weight:700;font-size:10.5pt;color:#000;min-width:190px;}
+.cv-skills-value{font-size:10.5pt;color:#1a1a1a;flex:1;line-height:1.45;}
+.cv-langs{display:flex;gap:2rem;flex-wrap:wrap;font-size:10.5pt;}
+.cv-lang .lvl{color:#333;font-style:italic;margin-left:.2rem;}
+.theme-toggle{position:fixed;top:1rem;right:1rem;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--accent);background:var(--bg);z-index:100;}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);background:var(--accent);color:var(--bg);padding:.75rem 1.25rem;border-radius:6px;font-size:.88rem;font-weight:500;opacity:0;transition:all .3s;pointer-events:none;}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+.footer{border-top:1px solid var(--line);padding:1.5rem 0;text-align:center;font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--soft);}
+.footer a{color:var(--accent);}
+@media(max-width:640px){.cv-doc{padding:1.75rem 1.25rem;font-size:10pt;}.cv-skills-label{min-width:100%;}}
+</style>
 </head>
 <body>
-
-  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-    <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <circle cx="12" cy="12" r="4"/>
-      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-    </svg>
-  </button>
-
-  <main class="container">
-
-    <header class="resume-header">
-      <a href="index.html" class="back-link">← Back to portfolio</a>
-      <h1 class="resume-title">Resume</h1>
-      <p class="resume-sub">Vaishnavi Kanduri · AI Engineer · MSc Artificial Intelligence</p>
-    </header>
-
-    <div class="actions">
-      <a href="vaishnavi_kanduri_cv.pdf" download class="action-btn primary">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-          <polyline points="7 10 12 15 17 10"/>
-          <line x1="12" y1="15" x2="12" y2="3"/>
-        </svg>
-        Download PDF
-      </a>
-      <a href="vaishnavi_kanduri_cv.pdf" target="_blank" rel="noopener" class="action-btn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-          <polyline points="15 3 21 3 21 9"/>
-          <line x1="10" y1="14" x2="21" y2="3"/>
-        </svg>
-        Open in new tab
-      </a>
-      <button class="action-btn" id="copyBtn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-        </svg>
-        Copy link
-      </button>
-    </div>
-
-    <article class="cv-doc">
-
-      <header class="cv-header">
-        <h2 class="cv-name">VAISHNAVI KANDURI</h2>
-        <p class="cv-role">AI Engineer | MSc Artificial Intelligence</p>
-        <p class="cv-contact">
-          <a href="mailto:kanduri3011@gmail.com">kanduri3011@gmail.com</a><span class="sep">|</span>
-          <a href="mailto:vaishnavikanduri30@gmail.com">vaishnavikanduri30@gmail.com</a><span class="sep">|</span>
-          +44 7375111330<span class="sep">|</span>
-          London, United Kingdom<span class="sep">|</span>
-          <a href="https://github.com/vaishnavikanduri" target="_blank" rel="noopener">github.com/vaishnavikanduri</a>
-        </p>
-      </header>
-
-      <section class="cv-section">
-        <h3 class="cv-section-title">Professional Summary</h3>
-        <p class="cv-para">
-          Artificial Intelligence postgraduate specialising in AI, Machine Learning, Deep Learning and LLM applications with a focus on model evaluation and data quality. Experienced in designing, training and evaluating models in Python and PyTorch across images, audio and multimodal data, from data preprocessing through controlled experiments to held-out testing. Skilled in finding why models fail, improving datasets and building grounded LLM-based applications and end-to-end ML workflows, from data preparation through model development to evaluation, turning complex data into reliable, working AI solutions.
-        </p>
-      </section>
-
-      <section class="cv-section">
-        <h3 class="cv-section-title">Experience</h3>
-        <div class="cv-entry">
-          <div class="cv-entry-head">
-            <span class="cv-entry-title">AI INTERN | NAMO IT SOLUTIONS, London, United Kingdom</span>
-            <span class="cv-entry-date">January 2026 – Present</span>
-          </div>
-          <p class="cv-entry-sub">AI System Development</p>
-          <p class="cv-project-title">SALES DATA ANALYSIS &amp; LLM AGENT <span class="meta">| Python | Pandas | scikit-learn | Ollama | Streamlit</span></p>
-          <ul class="cv-bullets">
-            <li>Developed a local LLM agent that answers business questions through function-calling with structured outputs, with all figures computed in code rather than generated by the model, plus validation checks and conversation memory so the agent catches faulty outputs and handles follow-up questions in context.</li>
-            <li>Designed and delivered an end-to-end sales analytics system applying Decision Trees to predict order profitability and K-Means to group customers into 4 segments, turning raw sales data into clear business insights.</li>
-            <li>Conducted comprehensive exploratory data analysis to identify peak sales periods, regional performance, and customer purchasing patterns, and built a SARIMAX model to forecast monthly sales for demand planning.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="cv-section">
-        <h3 class="cv-section-title">Projects</h3>
-
-        <div class="cv-entry">
-          <p class="cv-project-title">AUTOMATED INTRACRANIAL ANEURYSM SEGMENTATION <span class="meta">— MSc Dissertation</span></p>
-          <ul class="cv-bullets">
-            <li>Built a 3D U-Net (16.5M parameters) from scratch with instance normalisation, trained with a combined Dice and binary cross-entropy loss to handle extreme class imbalance in CT and MR angiography (TopAneu 2026 challenge).</li>
-            <li>Split the data at patient level to prevent leakage and reached a test Dice of 0.62 (95% CI 0.51 to 0.72), opening the test set only once.</li>
-            <li>Tested focal loss and positive-class weighting against the baseline and found no improvement; a 2 × 2 factorial experiment then showed that narrowing the field of view raised Dice by 0.13, while finer voxel resolution slightly reduced it.</li>
-            <li>Traced and fixed a connected-component labelling error in pre-processing that had created three aneurysms absent from the source labels.</li>
-          </ul>
-        </div>
-
-        <div class="cv-entry">
-          <p class="cv-project-title">MULTI-MODAL FLOOD DETECTION <span class="meta">— SEN12FLOOD</span></p>
-          <ul class="cv-bullets">
-            <li>Developed a deep learning pipeline for binary flood detection on the SEN12FLOOD dataset, combining Sentinel-1 SAR and Sentinel-2 optical satellite imagery.</li>
-            <li>Designed and evaluated four ResNet50-based architectures including an optical model, two SAR variants and a dual-branch fusion model with attention.</li>
-            <li>Used Python, PyTorch, and rasterio to build a GPU-accelerated training pipeline with mixed precision, class-weighted loss and early stopping evaluated using ROC-AUC, and Cohen's kappa.</li>
-          </ul>
-        </div>
-
-        <div class="cv-entry">
-          <p class="cv-project-title">PREDICTIVE ANALYSIS FOR CAREER SELECTION</p>
-          <ul class="cv-bullets">
-            <li>Trained a Naïve Bayes model on around 7,000 expert-labelled resumes using Hadoop MapReduce to process large volumes of text data.</li>
-            <li>Prioritised a low false-positive rate over overall accuracy, because wrongly rejecting an employable candidate means a good applicant is never reviewed; held back 500 resumes as a separate test set.</li>
-          </ul>
-        </div>
-
-        <div class="cv-entry">
-          <p class="cv-project-title">MUSIC GENRE CLASSIFICATION USING DEEP LEARNING</p>
-          <ul class="cv-bullets">
-            <li>Designed and benchmarked six deep learning architectures (FC, CNN, CNN with Batch Normalization, CNN with RMSProp, LSTM and LSTM with GAN) for 10-class music genre classification on the GTZAN dataset.</li>
-            <li>Built dual-modality preprocessing pipelines using spectrogram images for CNNs and MFCC features for LSTMs, leveraging Python, Librosa, and PyTorch.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="cv-section">
-        <h3 class="cv-section-title">Technical Skills</h3>
-        <div class="cv-skills-row">
-          <span class="cv-skills-label">AI/ML Engineering:</span>
-          <span class="cv-skills-value">Python, TensorFlow, PyTorch, Scikit-learn, XGBoost, NLP, CNNs, LSTMs, U-Nets, ResNet, Supervised &amp; Unsupervised Learning, Predictive Modelling, Time-Series Forecasting</span>
-        </div>
-        <div class="cv-skills-row">
-          <span class="cv-skills-label">GenAI / LLMs:</span>
-          <span class="cv-skills-value">Ollama, function calling, RAG Architecture, LangChain, Structured Outputs</span>
-        </div>
-        <div class="cv-skills-row">
-          <span class="cv-skills-label">Deployment &amp; Integration:</span>
-          <span class="cv-skills-value">End-to-End ML Pipelines, Flask Deployment, Semantic Search, Speech-to-text/TTS Integration</span>
-        </div>
-        <div class="cv-skills-row">
-          <span class="cv-skills-label">Data Analytics &amp; Viz:</span>
-          <span class="cv-skills-value">EDA, Data Mining, Matplotlib, Feature Engineering, Dashboard Development, Power BI</span>
-        </div>
-        <div class="cv-skills-row">
-          <span class="cv-skills-label">Governance &amp; Docs:</span>
-          <span class="cv-skills-value">Data Integrity &amp; Security Standards, Workflow Documentation, Stakeholder Reporting</span>
-        </div>
-        <div class="cv-skills-row">
-          <span class="cv-skills-label">Programming:</span>
-          <span class="cv-skills-value">Python, C, SQL, JavaScript, HTML</span>
-        </div>
-        <div class="cv-skills-row">
-          <span class="cv-skills-label">Professional:</span>
-          <span class="cv-skills-value">Analytical Thinking, Structured problem-solving, Stakeholder communication, Teamwork, Workflow Documentation</span>
-        </div>
-      </section>
-
-      <section class="cv-section">
-        <h3 class="cv-section-title">Education</h3>
-        <div class="cv-entry">
-          <div class="cv-entry-head">
-            <span class="cv-entry-title">Master of Science in Artificial Intelligence</span>
-            <span class="cv-entry-date">2025 – 2026 | Merit</span>
-          </div>
-          <p class="cv-entry-sub">University of Southampton, Southampton, United Kingdom</p>
-        </div>
-        <div class="cv-entry">
-          <div class="cv-entry-head">
-            <span class="cv-entry-title">Bachelor of Technology in Computer Science Engineering (AI &amp; ML)</span>
-            <span class="cv-entry-date">2020 – 2024 | First Class</span>
-          </div>
-          <p class="cv-entry-sub">Vignana Bharathi Institute of Technology, Ghatkesar, Hyderabad</p>
-        </div>
-      </section>
-
-      <section class="cv-section">
-        <h3 class="cv-section-title">Certifications</h3>
-        <ul class="cv-bullets">
-          <li>McKinsey.org Forward Program [April 2026]</li>
-          <li>Natural Language Processing 101 — Infosys SpringBoard [March 2023]</li>
-          <li>Introduction to Data Visualization — Infosys SpringBoard [January 2022]</li>
-        </ul>
-      </section>
-
-      <section class="cv-section">
-        <h3 class="cv-section-title">Languages</h3>
-        <div class="cv-langs">
-          <span class="cv-lang">English <span class="lvl">(Fluent)</span></span>
-          <span class="cv-lang">Hindi <span class="lvl">(Fluent)</span></span>
-          <span class="cv-lang">Telugu <span class="lvl">(Fluent/Native)</span></span>
-        </div>
-      </section>
-
-    </article>
-
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      © <span id="year"></span> Vaishnavi Kanduri · <a href="index.html">back to portfolio</a>
-    </div>
-  </footer>
-
-  <div class="toast" id="toast">Link copied to clipboard</div>
-
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    const toggle = document.getElementById('themeToggle');
-    const icon = document.getElementById('themeIcon');
-    const sunIcon = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
-    const moonIcon = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
-
-    function applyTheme(theme) {
-      if (theme === 'light') { document.body.classList.add('light'); icon.innerHTML = moonIcon; }
-      else { document.body.classList.remove('light'); icon.innerHTML = sunIcon; }
-    }
-    const saved = localStorage.getItem('theme') || 'dark';
-    applyTheme(saved);
-
-    toggle.addEventListener('click', () => {
-      const next = document.body.classList.contains('light') ? 'dark' : 'light';
-      localStorage.setItem('theme', next);
-      applyTheme(next);
-    });
-
-    const copyBtn = document.getElementById('copyBtn');
-    const toast = document.getElementById('toast');
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2000);
-      } catch (err) {
-        alert('Copy failed. URL: ' + window.location.href);
-      }
-    });
-  </script>
-
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+<main class="container">
+<header class="resume-header"><a href="index.html" class="back-link">← Back to portfolio</a><h1 class="resume-title">Resume</h1><p class="resume-sub">Vaishnavi Kanduri · AI Engineer · MSc Artificial Intelligence</p></header>
+<div class="actions">
+<a href="vaishnavi_kanduri_cv.pdf" download class="action-btn primary">Download PDF</a>
+<a href="vaishnavi_kanduri_cv.pdf" target="_blank" rel="noopener" class="action-btn">Open in new tab</a>
+<button class="action-btn" id="copyBtn">Copy link</button>
+</div>
+<article class="cv-doc">
+<header class="cv-header">
+<h2 class="cv-name">VAISHNAVI KANDURI</h2>
+<p class="cv-role">AI Engineer | MSc Artificial Intelligence</p>
+<p class="cv-contact"><a href="mailto:kanduri3011@gmail.com">kanduri3011@gmail.com</a><span class="sep">|</span><a href="mailto:vaishnavikanduri30@gmail.com">vaishnavikanduri30@gmail.com</a><span class="sep">|</span>+44 7375111330<span class="sep">|</span>London, UK<span class="sep">|</span><a href="https://github.com/vaishnavikanduri" target="_blank">github.com/vaishnavikanduri</a></p>
+</header>
+<section class="cv-section"><h3 class="cv-section-title">Professional Summary</h3><p class="cv-para">Artificial Intelligence postgraduate specialising in AI, Machine Learning, Deep Learning and LLM applications with a focus on model evaluation and data quality. Experienced in designing, training and evaluating models in Python and PyTorch across images, audio and multimodal data, from data preprocessing through controlled experiments to held-out testing. Skilled in finding why models fail, improving datasets and building grounded LLM-based applications and end-to-end ML workflows, from data preparation through model development to evaluation, turning complex data into reliable, working AI solutions.</p></section>
+<section class="cv-section"><h3 class="cv-section-title">Experience</h3>
+<div class="cv-entry"><div class="cv-entry-head"><span class="cv-entry-title">AI INTERN | NAMO IT SOLUTIONS, London, United Kingdom</span><span class="cv-entry-date">January 2026 – Present</span></div><p class="cv-entry-sub">AI System Development</p><p class="cv-project-title">SALES DATA ANALYSIS & LLM AGENT <span class="meta">| Python | Pandas | scikit-learn | Ollama | Streamlit</span></p><ul class="cv-bullets"><li>Developed a local LLM agent that answers business questions through function-calling with structured outputs, with all figures computed in code rather than generated by the model, plus validation checks and conversation memory so the agent catches faulty outputs and handles follow-up questions in context.</li><li>Designed and delivered an end-to-end sales analytics system applying Decision Trees to predict order profitability and K-Means to group customers into 4 segments, turning raw sales data into clear business insights.</li><li>Conducted comprehensive exploratory data analysis to identify peak sales periods, regional performance, and customer purchasing patterns, and built a SARIMAX model to forecast monthly sales for demand planning.</li></ul></div>
+</section>
+<section class="cv-section"><h3 class="cv-section-title">Projects</h3>
+<div class="cv-entry"><p class="cv-project-title">AUTOMATED INTRACRANIAL ANEURYSM SEGMENTATION <span class="meta">— MSc Dissertation</span></p><ul class="cv-bullets"><li>Built a 3D U-Net (16.5M parameters) from scratch with instance normalisation, trained with a combined Dice and binary cross-entropy loss to handle extreme class imbalance in CT and MR angiography (TopAneu 2026 challenge).</li><li>Split the data at patient level to prevent leakage and reached a test Dice of 0.62 (95% CI 0.51 to 0.72), opening the test set only once.</li><li>Tested focal loss and positive-class weighting against the baseline and found no improvement; a 2 × 2 factorial experiment then showed that narrowing the field of view raised Dice by 0.13, while finer voxel resolution slightly reduced it.</li><li>Traced and fixed a connected-component labelling error in pre-processing that had created three aneurysms absent from the source labels.</li></ul></div>
+<div class="cv-entry"><p class="cv-project-title">MULTI-MODAL FLOOD DETECTION <span class="meta">— SEN12FLOOD</span></p><ul class="cv-bullets"><li>Developed a deep learning pipeline for binary flood detection on the SEN12FLOOD dataset, combining Sentinel-1 SAR and Sentinel-2 optical satellite imagery.</li><li>Designed and evaluated four ResNet50-based architectures including an optical model, two SAR variants and a dual-branch fusion model with attention.</li><li>Used Python, PyTorch, and rasterio to build a GPU-accelerated training pipeline with mixed precision, class-weighted loss and early stopping evaluated using ROC-AUC, and Cohen's kappa.</li></ul></div>
+<div class="cv-entry"><p class="cv-project-title">PREDICTIVE ANALYSIS FOR CAREER SELECTION</p><ul class="cv-bullets"><li>Trained a Naïve Bayes model on around 7,000 expert-labelled resumes using Hadoop MapReduce to process large volumes of text data.</li><li>Prioritised a low false-positive rate over overall accuracy, because wrongly rejecting an employable candidate means a good applicant is never reviewed; held back 500 resumes as a separate test set.</li></ul></div>
+<div class="cv-entry"><p class="cv-project-title">MUSIC GENRE CLASSIFICATION USING DEEP LEARNING</p><ul class="cv-bullets"><li>Designed and benchmarked six deep learning architectures (FC, CNN, CNN with Batch Normalization, CNN with RMSProp, LSTM and LSTM with GAN) for 10-class music genre classification on the GTZAN dataset.</li><li>Built dual-modality preprocessing pipelines using spectrogram images for CNNs and MFCC features for LSTMs, leveraging Python, Librosa, and PyTorch.</li></ul></div>
+</section>
+<section class="cv-section"><h3 class="cv-section-title">Technical Skills</h3>
+<div class="cv-skills-row"><span class="cv-skills-label">AI/ML Engineering:</span><span class="cv-skills-value">Python, TensorFlow, PyTorch, Scikit-learn, XGBoost, NLP, CNNs, LSTMs, U-Nets, ResNet, Supervised & Unsupervised Learning, Predictive Modelling, Time-Series Forecasting</span></div>
+<div class="cv-skills-row"><span class="cv-skills-label">GenAI / LLMs:</span><span class="cv-skills-value">Ollama, function calling, RAG Architecture, LangChain, Structured Outputs</span></div>
+<div class="cv-skills-row"><span class="cv-skills-label">Deployment & Integration:</span><span class="cv-skills-value">End-to-End ML Pipelines, Flask Deployment, Semantic Search, Speech-to-text/TTS Integration</span></div>
+<div class="cv-skills-row"><span class="cv-skills-label">Data Analytics & Viz:</span><span class="cv-skills-value">EDA, Data Mining, Matplotlib, Feature Engineering, Dashboard Development, Power BI</span></div>
+<div class="cv-skills-row"><span class="cv-skills-label">Governance & Docs:</span><span class="cv-skills-value">Data Integrity & Security Standards, Workflow Documentation, Stakeholder Reporting</span></div>
+<div class="cv-skills-row"><span class="cv-skills-label">Programming:</span><span class="cv-skills-value">Python, C, SQL, JavaScript, HTML</span></div>
+<div class="cv-skills-row"><span class="cv-skills-label">Professional:</span><span class="cv-skills-value">Analytical Thinking, Structured problem-solving, Stakeholder communication, Teamwork, Workflow Documentation</span></div>
+</section>
+<section class="cv-section"><h3 class="cv-section-title">Education</h3>
+<div class="cv-entry"><div class="cv-entry-head"><span class="cv-entry-title">Master of Science in Artificial Intelligence</span><span class="cv-entry-date">2025 – 2026 | Merit</span></div><p class="cv-entry-sub">University of Southampton, Southampton, United Kingdom</p></div>
+<div class="cv-entry"><div class="cv-entry-head"><span class="cv-entry-title">Bachelor of Technology in Computer Science Engineering (AI & ML)</span><span class="cv-entry-date">2020 – 2024 | First Class</span></div><p class="cv-entry-sub">Vignana Bharathi Institute of Technology, Ghatkesar, Hyderabad</p></div>
+</section>
+<section class="cv-section"><h3 class="cv-section-title">Certifications</h3><ul class="cv-bullets"><li>McKinsey.org Forward Program [April 2026]</li><li>Natural Language Processing 101 — Infosys SpringBoard [March 2023]</li><li>Introduction to Data Visualization — Infosys SpringBoard [January 2022]</li></ul></section>
+<section class="cv-section"><h3 class="cv-section-title">Languages</h3><div class="cv-langs"><span class="cv-lang">English <span class="lvl">(Fluent)</span></span><span class="cv-lang">Hindi <span class="lvl">(Fluent)</span></span><span class="cv-lang">Telugu <span class="lvl">(Fluent/Native)</span></span></div></section>
+</article>
+</main>
+<footer class="footer"><div class="container">© <span id="year"></span> Vaishnavi Kanduri · <a href="index.html">back to portfolio</a></div></footer>
+<div class="toast" id="toast">Link copied to clipboard</div>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const t=document.getElementById('themeToggle');
+function a(x){if(x==='light')document.body.classList.add('light');else document.body.classList.remove('light');}
+a(localStorage.getItem('theme')||'dark');
+t.addEventListener('click',()=>{const n=document.body.classList.contains('light')?'dark':'light';localStorage.setItem('theme',n);a(n);});
+const c=document.getElementById('copyBtn'),ts=document.getElementById('toast');
+c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(window.location.href);ts.classList.add('show');setTimeout(()=>ts.classList.remove('show'),2000);}catch(e){alert('URL: '+window.location.href);}});
+</script>
 </body>
 </html>
