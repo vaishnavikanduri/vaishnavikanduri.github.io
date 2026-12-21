@@ -58,7 +58,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 @media(max-width:640px){.cv-doc{padding:1.75rem 1.25rem;font-size:10pt;}.cv-skills-label{min-width:100%;}}
 </style>
 </head>
-<body>
+<body class="light">
 <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
 <main class="container">
 <header class="resume-header"><a href="index.html" class="back-link">← Back to portfolio</a><h1 class="resume-title">Resume</h1><p class="resume-sub">Vaishnavi Kanduri · AI Engineer · MSc Artificial Intelligence</p></header>
@@ -106,7 +106,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 document.getElementById('year').textContent=new Date().getFullYear();
 const t=document.getElementById('themeToggle');
 function a(x){if(x==='light')document.body.classList.add('light');else document.body.classList.remove('light');}
-a(localStorage.getItem('theme')||'dark');
+a(localStorage.getItem('theme')||'light');
 t.addEventListener('click',()=>{const n=document.body.classList.contains('light')?'dark':'light';localStorage.setItem('theme',n);a(n);});
 const c=document.getElementById('copyBtn'),ts=document.getElementById('toast');
 c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(window.location.href);ts.classList.add('show');setTimeout(()=>ts.classList.remove('show'),2000);}catch(e){alert('URL: '+window.location.href);}});

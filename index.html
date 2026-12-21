@@ -531,7 +531,7 @@ body.light {
     @media (max-width: 640px) { .nav-links { display: none; } }
   </style>
 </head>
-<body>
+<body class="light">
 
   <!-- NAVBAR -->
   <nav class="nav" id="nav">
@@ -1083,7 +1083,7 @@ setInterval(updateTime, 60000);
       }
     }
 
-    const saved = localStorage.getItem('theme') || 'dark';
+    const saved = localStorage.getItem('theme')||'light';
     applyTheme(saved);
 
     toggle.addEventListener('click', () => {
