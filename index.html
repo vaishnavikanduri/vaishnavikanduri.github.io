@@ -358,6 +358,13 @@ body.light {
     @keyframes dotPulse { 0%, 100% { opacity: 0.85; r: 5; } 50% { opacity: 1; r: 7; } }
     .globe-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: var(--muted); pointer-events: none; }
     .globe-caption { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: var(--accent); letter-spacing: 0.08em; pointer-events: none; }
+    .globe-wire * { stroke: var(--line-strong); stroke-width: 0.7; fill: none; opacity: 0.55; }
+    .globe-arc { stroke: var(--accent); stroke-width: 1.3; fill: none; stroke-dasharray: 4 3; animation: kgDash 14s linear infinite; }
+    .globe-dot { fill: var(--accent); }
+    .globe-highlight { fill: var(--accent); animation: dotPulse 2.4s ease-in-out infinite; }
+    @keyframes dotPulse { 0%, 100% { opacity: 0.85; r: 5; } 50% { opacity: 1; r: 7; } }
+    .globe-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: var(--muted); pointer-events: none; }
+    .globe-caption { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: var(--accent); letter-spacing: 0.08em; pointer-events: none; }
     @media (max-width: 900px) {
       .hero .container { grid-template-columns: 1fr; gap: 2.5rem; }
       .hero-kg { min-height: 340px; }
