@@ -351,6 +351,13 @@ body.light {
     .kg-center rect { fill: var(--accent); stroke: var(--accent); }
     .kg-center text { fill: var(--bg); font-weight: 500; font-size: 12px; }
     .kg-node:hover rect { stroke: var(--accent); fill: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+    .globe-wire * { stroke: var(--line-strong); stroke-width: 0.7; fill: none; opacity: 0.55; }
+    .globe-arc { stroke: var(--accent); stroke-width: 1.3; fill: none; stroke-dasharray: 4 3; animation: kgDash 14s linear infinite; }
+    .globe-dot { fill: var(--accent); }
+    .globe-highlight { fill: var(--accent); animation: dotPulse 2.4s ease-in-out infinite; }
+    @keyframes dotPulse { 0%, 100% { opacity: 0.85; r: 5; } 50% { opacity: 1; r: 7; } }
+    .globe-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: var(--muted); pointer-events: none; }
+    .globe-caption { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: var(--accent); letter-spacing: 0.08em; pointer-events: none; }
     @media (max-width: 900px) {
       .hero .container { grid-template-columns: 1fr; gap: 2.5rem; }
       .hero-kg { min-height: 340px; }
@@ -762,27 +769,34 @@ body.light {
       </div>
       <div class="hero-kg" aria-hidden="true">
         <svg class="kg-svg" viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg">
-          <g class="kg-edges">
-            <line x1="200" y1="243" x2="128" y2="114"/>
-            <line x1="200" y1="243" x2="200" y2="43"/>
-            <line x1="200" y1="243" x2="256" y2="98"/>
-            <line x1="200" y1="243" x2="310" y2="199"/>
-            <line x1="200" y1="243" x2="310" y2="279"/>
-            <line x1="200" y1="243" x2="280" y2="394"/>
-            <line x1="200" y1="243" x2="128" y2="384"/>
-            <line x1="200" y1="243" x2="90" y2="249"/>
+          <g class="globe-wire">
+            <circle cx="200" cy="240" r="160"/>
+            <ellipse cx="200" cy="240" rx="160" ry="30"/>
+            <ellipse cx="200" cy="240" rx="160" ry="80"/>
+            <ellipse cx="200" cy="240" rx="160" ry="130"/>
+            <ellipse cx="200" cy="240" rx="30" ry="160"/>
+            <ellipse cx="200" cy="240" rx="80" ry="160"/>
+            <ellipse cx="200" cy="240" rx="130" ry="160"/>
           </g>
-          <g class="kg-nodes">
-            <g class="kg-node"><rect x="140" y="15" width="120" height="28" rx="4"/><text x="200" y="29" text-anchor="middle">Segmentation</text></g>
-            <g class="kg-node"><rect x="20" y="100" width="108" height="28" rx="4"/><text x="74" y="114" text-anchor="middle">Deep Learning</text></g>
-            <g class="kg-node"><rect x="256" y="70" width="120" height="28" rx="4"/><text x="316" y="84" text-anchor="middle">Computer Vision</text></g>
-            <g class="kg-node"><rect x="20" y="235" width="70" height="28" rx="4"/><text x="55" y="249" text-anchor="middle">ML</text></g>
-            <g class="kg-node"><rect x="310" y="185" width="70" height="28" rx="4"/><text x="345" y="199" text-anchor="middle">NLP</text></g>
-            <g class="kg-node"><rect x="310" y="265" width="70" height="28" rx="4"/><text x="345" y="279" text-anchor="middle">LLMs</text></g>
-            <g class="kg-node"><rect x="20" y="370" width="108" height="28" rx="4"/><text x="74" y="384" text-anchor="middle">Time-Series</text></g>
-            <g class="kg-node"><rect x="252" y="380" width="80" height="28" rx="4"/><text x="292" y="394" text-anchor="middle">RAG</text></g>
-            <g class="kg-node kg-center"><rect x="130" y="225" width="140" height="36" rx="4"/><text x="200" y="243" text-anchor="middle">Applied AI</text></g>
+          <g class="globe-arcs">
+            <path class="globe-arc" d="M 200 130 Q 105 95 110 220"/>
+            <path class="globe-arc" d="M 200 130 Q 275 110 245 170"/>
+            <path class="globe-arc" d="M 200 130 Q 345 180 265 305"/>
+            <path class="globe-arc" d="M 200 130 Q 355 150 310 235"/>
           </g>
+          <g class="globe-dots">
+            <circle class="globe-dot globe-highlight" cx="200" cy="130" r="5"/>
+            <text class="globe-label" x="208" y="125">LDN</text>
+            <circle class="globe-dot" cx="110" cy="220" r="3.5"/>
+            <text class="globe-label" x="78" y="215">NYC</text>
+            <circle class="globe-dot" cx="245" cy="170" r="3.5"/>
+            <text class="globe-label" x="253" y="165">BLN</text>
+            <circle class="globe-dot" cx="265" cy="305" r="3.5"/>
+            <text class="globe-label" x="273" y="311">MUM</text>
+            <circle class="globe-dot" cx="310" cy="235" r="3.5"/>
+            <text class="globe-label" x="318" y="240">TYO</text>
+          </g>
+          <text class="globe-caption" x="200" y="450" text-anchor="middle">// OPEN · UK · EU · INDIA</text>
         </svg>
       </div>
     </div>
