@@ -92,7 +92,8 @@ body.light {
     .nav-links a:hover { color: var(--text); }
     .nav-links a::after {
       content: ""; position: absolute; left: 0; bottom: -4px;
-      width: 0; height: 1px; background: var(--accent); transition: width 0.3s ease;
+      width: 0; height: 1.5px; background: var(--accent);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .nav-links a:hover::after { width: 100%; }
     .theme-toggle {
@@ -268,9 +269,11 @@ body.light {
       transition: all 0.3s ease;
     }
     .project:hover {
-      transform: scale(1.02);
+      transform: translateY(-4px) scale(1.015);
       border-color: var(--accent);
-      box-shadow: 0 15px 40px -15px color-mix(in srgb, var(--accent) 30%, transparent);
+      box-shadow:
+        0 22px 45px -20px color-mix(in srgb, var(--accent) 38%, transparent),
+        0 2px 8px color-mix(in srgb, var(--accent) 12%, transparent);
     }
     .project-head {
       display: flex; align-items: center; justify-content: space-between;
@@ -509,15 +512,25 @@ body.light {
       border-radius: 6px; font-weight: 500; font-size: 0.95rem;
       transition: all 0.2s ease;
     }
-    .email-btn:hover { background: var(--accent-hi); transform: translateY(-2px); }
+    .email-btn:hover {
+      background: var(--accent-hi);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -10px color-mix(in srgb, var(--accent) 45%, transparent);
+    }
 
     .socials { margin-top: 2.5rem; display: flex; justify-content: center; gap: 0.75rem; }
     .social {
   width: 42px; height: 42px;
   border: 1px solid var(--line); border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  color: var(--muted); transition: all 0.2s ease;
+  color: var(--muted); transition: all 0.25s ease;
   overflow: hidden;
+}
+.social:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  transform: translateY(-2px);
 }
 .social svg {
   width: 18px;
@@ -534,10 +547,17 @@ body.light {
 
     /* 10. MOTION */
     .reveal {
-      opacity: 0; transform: translateY(20px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal.in { opacity: 1; transform: translateY(0); }
+    .projects .project.reveal:nth-child(1) { transition-delay: 0.04s; }
+    .projects .project.reveal:nth-child(2) { transition-delay: 0.12s; }
+    .projects .project.reveal:nth-child(3) { transition-delay: 0.20s; }
+    .projects .project.reveal:nth-child(4) { transition-delay: 0.28s; }
+    .projects .project.reveal:nth-child(5) { transition-delay: 0.36s; }
+    .projects .project.reveal:nth-child(6) { transition-delay: 0.44s; }
+    .projects .project.reveal:nth-child(7) { transition-delay: 0.52s; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -579,7 +599,7 @@ body.light {
         <span class="status-dot"></span>
         <span>London, UK · Open to roles in UK, EU & India</span>
       </div>
-      <h1>Vaishnavi Kanduri.</h1>
+      <h1 id="typewriter">Vaishnavi Kanduri.</h1>
 <p class="role">MSc AI Graduate · <span class="accent">University of Southampton</span></p>
 <p class="lead">
   Grounded AI. End-to-end. No wishful thinking.<span class="caret"></span>
@@ -1138,6 +1158,23 @@ setInterval(updateTime, 60000);
         document.getElementById('panel-' + tab).classList.add('active');
       });
     });
+    // Job 3.6: typewriter on name (one-time on load)
+    (function() {
+      const el = document.getElementById('typewriter');
+      if (!el) return;
+      const full = el.textContent;
+      el.innerHTML = '&nbsp;';
+      let i = 0;
+      const type = () => {
+        if (i === 0) el.textContent = '';
+        if (i < full.length) {
+          el.textContent += full[i++];
+          setTimeout(type, 55);
+        }
+      };
+      setTimeout(type, 350);
+    })();
+
     // Job 4: scroll-reveal animations
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => {
