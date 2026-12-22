@@ -318,26 +318,26 @@ body.light {
       position: absolute; inset: 0;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.55;
-      mask-image: radial-gradient(ellipse 80% 70% at 60% 45%, black 20%, transparent 85%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 60% 45%, black 20%, transparent 85%);
+      opacity: 1;
+      mask-image: linear-gradient(to right, transparent 0%, transparent 32%, black 52%, black 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 32%, black 52%, black 100%);
     }
     .hero-nn svg { width: 100%; height: 100%; display: block; }
-    .hero-nn .nn-edge { stroke: var(--accent); stroke-width: 0.35; fill: none; opacity: 0.25; }
-    .hero-nn .nn-node { fill: var(--accent); opacity: 0.6; }
+    .hero-nn .nn-edge { stroke: var(--accent); stroke-width: 0.6; fill: none; opacity: 0.55; }
+    .hero-nn .nn-node { fill: var(--accent); opacity: 0.95; }
     .hero-nn .nn-pulse {
-      stroke: var(--accent-hi); stroke-width: 1; fill: none;
-      stroke-dasharray: 4 60;
+      stroke: var(--accent-hi); stroke-width: 1.8; fill: none;
+      stroke-dasharray: 6 60;
       animation: nnFlow 4s linear infinite;
-      opacity: 0.85;
+      opacity: 1;
     }
     @keyframes nnFlow {
       from { stroke-dashoffset: 0; }
       to   { stroke-dashoffset: -64; }
     }
     @keyframes nnPulse {
-      0%, 100% { opacity: 0.4; r: 2.5; }
-      50%      { opacity: 1;   r: 3.5; }
+      0%, 100% { opacity: 0.5; r: 3.5; }
+      50%      { opacity: 1;   r: 5; }
     }
     .hero-nn .nn-node-pulse { animation: nnPulse 3s ease-in-out infinite; }
     @media (prefers-reduced-motion: reduce) {
@@ -759,24 +759,24 @@ body.light {
         <!-- Nodes -->
         <g>
           <!-- Layer 1 (input, 4 nodes) -->
-          <circle class="nn-node nn-node-pulse" cx="180" cy="150" r="3" style="animation-delay: 0s"/>
-          <circle class="nn-node nn-node-pulse" cx="180" cy="280" r="3" style="animation-delay: 0.4s"/>
-          <circle class="nn-node nn-node-pulse" cx="180" cy="410" r="3" style="animation-delay: 0.8s"/>
-          <circle class="nn-node nn-node-pulse" cx="180" cy="540" r="3" style="animation-delay: 1.2s"/>
+          <circle class="nn-node nn-node-pulse" cx="180" cy="150" r="4" style="animation-delay: 0s"/>
+          <circle class="nn-node nn-node-pulse" cx="180" cy="280" r="4" style="animation-delay: 0.4s"/>
+          <circle class="nn-node nn-node-pulse" cx="180" cy="410" r="4" style="animation-delay: 0.8s"/>
+          <circle class="nn-node nn-node-pulse" cx="180" cy="540" r="4" style="animation-delay: 1.2s"/>
           <!-- Layer 2 (4 nodes) -->
-          <circle class="nn-node nn-node-pulse" cx="400" cy="100" r="3" style="animation-delay: 1.6s"/>
-          <circle class="nn-node nn-node-pulse" cx="400" cy="220" r="3" style="animation-delay: 2.0s"/>
-          <circle class="nn-node nn-node-pulse" cx="400" cy="340" r="3" style="animation-delay: 2.4s"/>
-          <circle class="nn-node nn-node-pulse" cx="400" cy="460" r="3" style="animation-delay: 2.8s"/>
+          <circle class="nn-node nn-node-pulse" cx="400" cy="100" r="4" style="animation-delay: 1.6s"/>
+          <circle class="nn-node nn-node-pulse" cx="400" cy="220" r="4" style="animation-delay: 2.0s"/>
+          <circle class="nn-node nn-node-pulse" cx="400" cy="340" r="4" style="animation-delay: 2.4s"/>
+          <circle class="nn-node nn-node-pulse" cx="400" cy="460" r="4" style="animation-delay: 2.8s"/>
           <!-- Layer 3 (3 nodes) -->
-          <circle class="nn-node nn-node-pulse" cx="650" cy="180" r="3" style="animation-delay: 0.2s"/>
-          <circle class="nn-node nn-node-pulse" cx="650" cy="320" r="3" style="animation-delay: 1.0s"/>
-          <circle class="nn-node nn-node-pulse" cx="650" cy="460" r="3" style="animation-delay: 1.8s"/>
+          <circle class="nn-node nn-node-pulse" cx="650" cy="180" r="4" style="animation-delay: 0.2s"/>
+          <circle class="nn-node nn-node-pulse" cx="650" cy="320" r="4" style="animation-delay: 1.0s"/>
+          <circle class="nn-node nn-node-pulse" cx="650" cy="460" r="4" style="animation-delay: 1.8s"/>
           <!-- Layer 4 (2 nodes) -->
-          <circle class="nn-node nn-node-pulse" cx="900" cy="240" r="3" style="animation-delay: 0.6s"/>
-          <circle class="nn-node nn-node-pulse" cx="900" cy="380" r="3" style="animation-delay: 1.4s"/>
+          <circle class="nn-node nn-node-pulse" cx="900" cy="240" r="4" style="animation-delay: 0.6s"/>
+          <circle class="nn-node nn-node-pulse" cx="900" cy="380" r="4" style="animation-delay: 1.4s"/>
           <!-- Layer 5 (output, 1 node, bigger) -->
-          <circle class="nn-node nn-node-pulse" cx="1080" cy="310" r="4.5" style="animation-delay: 0.9s"/>
+          <circle class="nn-node nn-node-pulse" cx="1080" cy="310" r="5.5" style="animation-delay: 0.9s"/>
         </g>
       </svg>
     </div>
