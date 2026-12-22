@@ -764,10 +764,10 @@ body.light {
           <span class="status-dot"></span>
           <span>London, UK · Open to roles in UK, EU & India</span>
         </div>
-        <h1 id="typewriter">Vaishnavi Kanduri.</h1>
+        <h1><span id="typewriter">Vaishnavi Kanduri.</span><span class="caret"></span></h1>
         <p class="role">MSc AI Graduate · <span class="accent">University of Southampton</span></p>
         <p class="lead">
-          Grounded AI. End-to-end. No wishful thinking.<span class="caret"></span>
+          Grounded AI. End-to-end. No wishful thinking.
         </p>
         <div class="ctas">
           <a href="#contact" class="btn btn-primary">Get in touch →</a>
@@ -1394,21 +1394,34 @@ setInterval(updateTime, 60000);
         document.getElementById('panel-' + tab).classList.add('active');
       });
     });
-    // Job 3.6: typewriter on name (one-time on load)
+    // Job 3.6: typewriter on name (loop — type → pause → delete → pause → type)
     (function() {
       const el = document.getElementById('typewriter');
       if (!el) return;
-      const full = el.textContent;
-      el.innerHTML = '&nbsp;';
+      const fullText = 'Vaishnavi Kanduri.';
       let i = 0;
-      const type = () => {
-        if (i === 0) el.textContent = '';
-        if (i < full.length) {
-          el.textContent += full[i++];
-          setTimeout(type, 55);
+      let deleting = false;
+      el.textContent = '';
+      function tick() {
+        if (!deleting) {
+          if (i < fullText.length) {
+            el.textContent = fullText.slice(0, i + 1);
+            i++;
+            setTimeout(tick, 90);
+          } else {
+            setTimeout(() => { deleting = true; tick(); }, 2200);
+          }
+        } else {
+          if (i > 0) {
+            el.textContent = fullText.slice(0, i - 1);
+            i--;
+            setTimeout(tick, 55);
+          } else {
+            setTimeout(() => { deleting = false; tick(); }, 700);
+          }
         }
-      };
-      setTimeout(type, 350);
+      }
+      setTimeout(tick, 400);
     })();
 
     // Job 4: scroll-reveal animations
