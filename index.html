@@ -114,6 +114,16 @@ body.light {
       background: radial-gradient(ellipse, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%);
       pointer-events: none;
     }
+    .hero::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: url('portfolio%20pictures/ai5.jpg') center right / cover no-repeat;
+      opacity: 0.6;
+      mask-image: linear-gradient(to right, transparent 0%, transparent 32%, black 65%, black 95%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 32%, black 65%, black 95%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
     .status {
       display: inline-flex; align-items: center; gap: 0.5rem;
       padding: 0.4rem 0.85rem;
