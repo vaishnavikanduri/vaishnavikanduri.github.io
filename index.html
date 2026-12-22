@@ -109,11 +109,27 @@ body.light {
     .hero { padding: 7rem 0 3rem; position: relative; overflow: hidden; }
     .hero::before {
       content: "";
-      position: absolute; top: 10%; left: 10%;
-      width: 50%; height: 50%;
-      background: radial-gradient(ellipse, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%);
+      position: absolute; inset: 0;
+      background-image: url('portfolio%20pictures/ai2.jpg');
+      background-size: cover;
+      background-position: center right;
+      opacity: 0.22;
+      filter: saturate(1.1) hue-rotate(-8deg) contrast(1.05);
+      mask-image: linear-gradient(to right, transparent 0%, transparent 28%, black 58%, black 92%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 28%, black 58%, black 92%, transparent 100%);
       pointer-events: none;
+      z-index: 0;
     }
+    .hero::after {
+      content: "";
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 70% 40%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 15% 60%, color-mix(in srgb, var(--accent-hi) 10%, transparent), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero .container { position: relative; z-index: 1; }
     .hero::after {
       content: "";
       position: absolute; inset: 0;
@@ -169,6 +185,10 @@ body.light {
   color: var(--accent);
   font-style: normal;
   font-weight: 500;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hi) 50%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
     .ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
@@ -182,6 +202,44 @@ body.light {
     .btn-primary:hover { background: var(--accent-hi); transform: translateY(-2px); }
     .btn-ghost { border-color: var(--line); color: var(--text); }
     .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-chips {
+      display: flex; flex-wrap: wrap; gap: 0.6rem;
+      margin-top: 2.5rem;
+      max-width: 55ch;
+    }
+    .hero-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--line));
+      color: var(--text);
+      transition: all 0.3s ease;
+      animation: chipBob 5s ease-in-out infinite;
+      cursor: default;
+    }
+    .hero-chip:nth-child(1) { animation-delay: 0s; }
+    .hero-chip:nth-child(2) { animation-delay: 0.6s; }
+    .hero-chip:nth-child(3) { animation-delay: 1.2s; }
+    .hero-chip:nth-child(4) { animation-delay: 1.8s; }
+    .hero-chip:nth-child(5) { animation-delay: 2.4s; }
+    .hero-chip:nth-child(6) { animation-delay: 3.0s; }
+    .hero-chip:nth-child(7) { animation-delay: 3.6s; }
+    .hero-chip:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 15%, var(--surface));
+      box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--accent) 50%, transparent);
+    }
+    @keyframes chipBob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-4px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-chip { animation: none; }
+    }
 
     /* 5. SECTION HEADINGS */
     section { padding: 4rem 0; }
@@ -784,6 +842,15 @@ body.light {
       <div class="ctas">
         <a href="#contact" class="btn btn-primary">Get in touch →</a>
         <a href="#projects" class="btn btn-ghost">View My Models</a>
+      </div>
+      <div class="hero-chips">
+        <span class="hero-chip">PyTorch</span>
+        <span class="hero-chip">LangChain</span>
+        <span class="hero-chip">Ollama · FAISS</span>
+        <span class="hero-chip">3D U-Net</span>
+        <span class="hero-chip">RAG + Voice I/O</span>
+        <span class="hero-chip">SARIMAX</span>
+        <span class="hero-chip">Streamlit</span>
       </div>
     </div>
   </header>
