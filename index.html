@@ -242,18 +242,98 @@ body.light {
     }
 
     /* 5. SECTION HEADINGS */
-    section { padding: 4rem 0; }
+    section { padding: 5rem 0; position: relative; overflow: hidden; }
     .section-label {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem; color: var(--accent);
-      letter-spacing: 0.15em; text-transform: uppercase;
-      margin-bottom: 1rem;
+      font-size: 0.78rem; color: var(--accent);
+      letter-spacing: 0.18em; text-transform: uppercase;
+      margin-bottom: 1.25rem;
+      display: inline-flex; align-items: center; gap: 0.8rem;
+      padding: 0.4rem 0.9rem;
+      background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--line));
+      border-radius: 999px;
     }
     .section-title {
       font-family: 'Fraunces', serif; font-weight: 500;
-      font-size: clamp(2rem, 4vw, 3rem);
-      letter-spacing: -0.015em; margin-bottom: 2rem;
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      letter-spacing: -0.02em; margin-bottom: 2rem;
+      background: linear-gradient(135deg, var(--text) 0%, var(--text) 55%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
+    /* Section background washes */
+    .about::before, .hire-me::before, .method::before,
+    #projects::before, #skills::before, .contact::before {
+      content: ""; position: absolute; inset: 0;
+      pointer-events: none; z-index: 0;
+      opacity: 0.18;
+      filter: saturate(1.1) hue-rotate(-5deg);
+    }
+    .about::before {
+      background: url('portfolio%20pictures/ai5.jpg') right center / cover no-repeat;
+      mask-image: linear-gradient(to left, black 0%, transparent 55%);
+      -webkit-mask-image: linear-gradient(to left, black 0%, transparent 55%);
+    }
+    .hire-me::before {
+      background: url('portfolio%20pictures/aii4.jpg') left center / cover no-repeat;
+      mask-image: linear-gradient(to right, black 0%, transparent 55%);
+      -webkit-mask-image: linear-gradient(to right, black 0%, transparent 55%);
+      opacity: 0.14;
+    }
+    .method::before {
+      background: url('portfolio%20pictures/ai6.jpg') right top / cover no-repeat;
+      mask-image: linear-gradient(to left, black 0%, transparent 60%);
+      -webkit-mask-image: linear-gradient(to left, black 0%, transparent 60%);
+      opacity: 0.12;
+    }
+    #projects::before {
+      background: radial-gradient(ellipse at 90% 20%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 55%),
+                  radial-gradient(ellipse at 10% 90%, color-mix(in srgb, var(--accent-hi) 18%, transparent), transparent 55%);
+      opacity: 1;
+    }
+    #skills::before {
+      background: url('portfolio%20pictures/ai8.jpg') center / cover no-repeat;
+      mask-image: radial-gradient(ellipse at center, black 0%, transparent 65%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 0%, transparent 65%);
+      opacity: 0.1;
+    }
+    .contact::before {
+      background: url('portfolio%20pictures/ai7.jpg') center / cover no-repeat;
+      mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+      opacity: 0.15;
+    }
+    .about > .container, .hire-me > .container, .method > .container,
+    #projects > .container, #skills > .container, .contact > .container {
+      position: relative; z-index: 1;
+    }
+    /* Floating scroll section indicator */
+    .scroll-indicator {
+      position: fixed; right: 1.5rem; top: 50%;
+      transform: translateY(-50%);
+      z-index: 50;
+      display: flex; flex-direction: column; gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+      color: var(--soft);
+      pointer-events: none;
+    }
+    .scroll-indicator .si-item {
+      display: flex; align-items: center; gap: 0.5rem;
+      opacity: 0.4; transition: opacity 0.3s ease, color 0.3s ease;
+    }
+    .scroll-indicator .si-item.active {
+      opacity: 1; color: var(--accent);
+    }
+    .scroll-indicator .si-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: currentColor;
+    }
+    .scroll-indicator .si-label {
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    @media (max-width: 1100px) { .scroll-indicator { display: none; } }
 
     /* 6. SKILLS — TERMINAL CARD */
     .terminal {
@@ -826,6 +906,17 @@ body.light {
       </button>
     </div>
   </nav>
+
+  <!-- Floating scroll indicator -->
+  <div class="scroll-indicator" aria-hidden="true" id="scrollIndicator">
+    <div class="si-item" data-section="home"><span class="si-dot"></span><span class="si-label">00 Home</span></div>
+    <div class="si-item" data-section="about"><span class="si-dot"></span><span class="si-label">01 About</span></div>
+    <div class="si-item" data-section="hire-me"><span class="si-dot"></span><span class="si-label">02 Hire me</span></div>
+    <div class="si-item" data-section="method"><span class="si-dot"></span><span class="si-label">03 Method</span></div>
+    <div class="si-item" data-section="projects"><span class="si-dot"></span><span class="si-label">04 Work</span></div>
+    <div class="si-item" data-section="skills"><span class="si-dot"></span><span class="si-label">05 Skills</span></div>
+    <div class="si-item" data-section="contact"><span class="si-dot"></span><span class="si-label">06 Contact</span></div>
+  </div>
 
   <!-- HERO -->
   <header class="hero" id="home">
@@ -1487,6 +1578,24 @@ setInterval(updateTime, 60000);
       });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Job 4.5: scroll indicator active state
+    (function() {
+      const items = document.querySelectorAll('.scroll-indicator .si-item');
+      if (!items.length) return;
+      const sectionIds = Array.from(items).map(i => i.dataset.section);
+      const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
+      function updateActive() {
+        const y = window.scrollY + window.innerHeight * 0.35;
+        let activeIdx = 0;
+        sections.forEach((sec, i) => {
+          if (sec.offsetTop <= y) activeIdx = i;
+        });
+        items.forEach((item, i) => item.classList.toggle('active', i === activeIdx));
+      }
+      window.addEventListener('scroll', updateActive, { passive: true });
+      updateActive();
+    })();
 
     // Job 5: Command K palette (deferred: modal HTML sits after this script)
     function initCmdK() {
