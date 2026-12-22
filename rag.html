@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG Chatbot with Voice I/O — Vaishnavi Kanduri</title>
+<meta name="description" content="Namo IT Solutions case study: a voice-enabled RAG chatbot over PDF document collections, grounded by design with FAISS, Ollama embeddings, and Qwen2.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060E1C;--surface:#0F1A35;--surface-2:#1A2645;--line:#2A3A5C;--text:#E8EEF8;--text-dim:#B4BECA;--muted:#8B95A8;--soft:#5E6A82;--accent:#4A90E2;--accent-hi:#6BA8F0;--secondary:#E8B86B;--success:#82C97E;--danger:#E36B6B}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.container{max-width:860px;margin:0 auto;padding:0 2rem}
+body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(ellipse 60% 50% at 20% 20%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 60%),radial-gradient(ellipse 50% 40% at 80% 80%,color-mix(in srgb,var(--accent-hi) 8%,transparent),transparent 60%);pointer-events:none;z-index:-1}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 0;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'JetBrains Mono',monospace;font-size:.9rem;color:var(--text)}
+.logo .mark{color:var(--accent)}
+.back-link{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--muted);transition:color .2s ease}
+.back-link:hover{color:var(--accent)}
+.case-hero{padding:9rem 0 4rem}
+.case-crumb{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:1.5rem}
+.case-title{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.1;letter-spacing:-.02em;margin-bottom:1.5rem;background:linear-gradient(135deg,var(--text) 0%,var(--accent-hi) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.case-sub{font-family:'Fraunces',serif;font-style:italic;font-size:1.25rem;color:var(--text-dim);margin-bottom:2rem;line-height:1.5;max-width:60ch}
+.case-meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:3rem}
+.meta-chip{font-family:'JetBrains Mono',monospace;font-size:.72rem;padding:.4rem .85rem;background:var(--surface);border:1px solid var(--line);border-radius:999px;color:var(--text-dim)}
+.meta-chip.accent{background:color-mix(in srgb,var(--accent) 12%,var(--surface));border-color:color-mix(in srgb,var(--accent) 40%,var(--line));color:var(--accent)}
+.meta-chip.private{background:color-mix(in srgb,var(--danger) 10%,var(--surface));border-color:color-mix(in srgb,var(--danger) 40%,var(--line));color:var(--danger)}
+.case-diagram{background:#030713;border:1px solid var(--line);border-radius:12px;padding:2rem;margin-bottom:4rem}
+.case-diagram svg{width:100%;height:auto;max-height:280px;display:block}
+.case-section{margin-bottom:3.5rem;padding-left:1.5rem;border-left:2px solid var(--line);transition:border-color .3s ease}
+.case-section:hover{border-left-color:var(--accent)}
+.case-section h2{font-family:'Fraunces',serif;font-weight:500;font-size:1.75rem;letter-spacing:-.01em;margin-bottom:1rem;color:var(--text)}
+.case-section h2 .num{font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:.9rem;margin-right:.75rem;vertical-align:top}
+.case-section p{color:var(--text-dim);margin-bottom:1rem;font-size:1.02rem}
+.case-section p:last-child{margin-bottom:0}
+.case-section strong{color:var(--text);font-weight:500}
+.case-section em{color:var(--accent-hi);font-style:italic}
+.case-section ul{list-style:none;padding:0;margin:1rem 0}
+.case-section ul li{padding-left:1.5rem;position:relative;margin-bottom:.75rem;color:var(--text-dim);font-size:1rem;line-height:1.65}
+.case-section ul li::before{content:"→";position:absolute;left:0;color:var(--accent);font-family:'JetBrains Mono',monospace;font-weight:500}
+.callout{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);padding:1.25rem 1.5rem;border-radius:0 10px 10px 0;margin:1.5rem 0}
+.callout .c-label{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}
+.callout p{margin-bottom:0;font-size:.95rem}
+.tech-grid{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.tech-item{font-family:'JetBrains Mono',monospace;font-size:.78rem;padding:.4rem .85rem;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;color:var(--text)}
+.code-sample{background:#030713;border:1px solid var(--line);border-radius:8px;padding:1.25rem;margin:1.5rem 0;font-family:'JetBrains Mono',monospace;font-size:.84rem;color:var(--text-dim);overflow-x:auto;line-height:1.7}
+.code-sample .k{color:var(--accent-hi)}
+.code-sample .s{color:var(--secondary)}
+.code-sample .c{color:var(--soft);font-style:italic}
+.footer{padding:3rem 0;border-top:1px solid var(--line);margin-top:4rem;text-align:center;font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--soft)}
+.footer a{color:var(--accent);margin:0 .5rem}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="mark">~/</span>vaishnavi</a>
+    <a href="index.html#projects" class="back-link">← back to work</a>
+  </div>
+</nav>
+
+<main class="container">
+  <header class="case-hero">
+    <div class="case-crumb">// case study · 03 · internship · namo it solutions</div>
+    <h1 class="case-title">RAG Chatbot with Voice I/O</h1>
+    <p class="case-sub">A voice-enabled retrieval-augmented chatbot over PDF document collections — grounded by construction, multilingual on the way in, and cached for fast reload.</p>
+    <div class="case-meta">
+      <span class="meta-chip accent">AI Intern · Namo IT Solutions</span>
+      <span class="meta-chip">Jan 2026 — Present</span>
+      <span class="meta-chip">London, UK</span>
+      <span class="meta-chip">FastAPI · LangChain · FAISS · Ollama · Whisper</span>
+      <span class="meta-chip private">◉ private codebase</span>
+    </div>
+  </header>
+
+  <div class="case-diagram">
+    <svg viewBox="0 0 800 260" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="aa3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6BA8F0"/></marker>
+      </defs>
+      <!-- Voice in -->
+      <rect x="20" y="105" width="80" height="50" rx="6" fill="#0F1A35" stroke="#4A90E2" stroke-width="1.2"/>
+      <text x="60" y="128" font-family="JetBrains Mono,monospace" font-size="11" fill="#E8EEF8" text-anchor="middle">Voice in</text>
+      <text x="60" y="144" font-family="JetBrains Mono,monospace" font-size="8" fill="#8B95A8" text-anchor="middle">any language</text>
+      <!-- Whisper -->
+      <rect x="120" y="105" width="90" height="50" rx="6" fill="#1A2645" stroke="#4A90E2" stroke-width="1.2"/>
+      <text x="165" y="125" font-family="JetBrains Mono,monospace" font-size="11" fill="#E8EEF8" text-anchor="middle">Whisper</text>
+      <text x="165" y="140" font-family="JetBrains Mono,monospace" font-size="8" fill="#8B95A8" text-anchor="middle">STT + translate</text>
+      <text x="165" y="150" font-family="JetBrains Mono,monospace" font-size="8" fill="#8B95A8" text-anchor="middle">→ English</text>
+      <!-- Query -->
+      <rect x="230" y="105" width="80" height="50" rx="6" fill="#1A2645" stroke="#4A90E2" stroke-width="1.2"/>
+      <text x="270" y="128" font-family="JetBrains Mono,monospace" font-size="11" fill="#E8EEF8" text-anchor="middle">Query</text>
+      <text x="270" y="144" font-family="JetBrains Mono,monospace" font-size="8" fill="#8B95A8" text-anchor="middle">embed</text>
+      <!-- FAISS -->
+      <rect x="330" y="80" width="100" height="100" rx="6" fill="#1A2645" stroke="#4A90E2" stroke-width="1.2"/>
+      <text x="380" y="105" font-family="JetBrains Mono,monospace" font-size="11" fill="#E8EEF8" text-anchor="middle">FAISS</text>
+      <text x="380" y="125" font-family="JetBrains Mono,monospace" font-size="8" fill="#8B95A8" text-anchor="middle">+ nomic-embed</text>
+      <text x="380" y="150" font-family="JetBrains Mono,monospace" font-size="8" fill="#8B95A8" text-anchor="middle">per-PDF index</text>
+      <text x="380" y="165" font-family="JetBrains Mono,monospace" font-size="8" fill="#8B95A8" text-anchor="middle">on disk cache</text>
+      <!-- LLM -->
+      <rect x="450" y="80" width="130" height="100" rx="6" fill="#4A90E2" opacity=".35" stroke="#6BA8F0" stroke-width="1.8"/>
+      <text x="515" y="110" font-family="Fraunces,serif" font-size="16" fill="#E8EEF8" text-anchor="middle" font-weight="500">Qwen2 LLM</text>
+      <text x="515" y="130" font-family="JetBrains Mono,monospace" font-size="9" fill="#B4BECA" text-anchor="middle">grounded prompt</text>
+      <text x="515" y="146" font-family="JetBrains Mono,monospace" font-size="9" fill="#E36B6B" text-anchor="middle">out-of-ctx →</text>
+      <text x="515" y="158" font-family="JetBrains Mono,monospace" font-size="9" fill="#E36B6B" text-anchor="middle">"Don't Known"</text>
+      <!-- TTS -->
+      <rect x="600" y="80" width="80" height="45" rx="6" fill="#1A2645" stroke="#4A90E2" stroke-width="1.2"/>
+      <text x="640" y="100" font-family="JetBrains Mono,monospace" font-size="10" fill="#E8EEF8" text-anchor="middle">Browser</text>
+      <text x="640" y="114" font-family="JetBrains Mono,monospace" font-size="8" fill="#8B95A8" text-anchor="middle">SpeechSynth</text>
+      <rect x="600" y="135" width="80" height="45" rx="6" fill="#1A2645" stroke="#4A90E2" stroke-width="1.2"/>
+      <text x="640" y="155" font-family="JetBrains Mono,monospace" font-size="10" fill="#E8EEF8" text-anchor="middle">gTTS</text>
+      <text x="640" y="169" font-family="JetBrains Mono,monospace" font-size="8" fill="#8B95A8" text-anchor="middle">fallback</text>
+      <!-- Voice out -->
+      <rect x="700" y="105" width="80" height="50" rx="6" fill="#0F1A35" stroke="#6BA8F0" stroke-width="1.2"/>
+      <text x="740" y="128" font-family="JetBrains Mono,monospace" font-size="11" fill="#E8EEF8" text-anchor="middle">Voice out</text>
+      <!-- Arrows -->
+      <path d="M 100 130 L 120 130" stroke="#4A90E2" stroke-width="1" marker-end="url(#aa3)"/>
+      <path d="M 210 130 L 230 130" stroke="#4A90E2" stroke-width="1" marker-end="url(#aa3)"/>
+      <path d="M 310 130 L 330 130" stroke="#4A90E2" stroke-width="1" marker-end="url(#aa3)"/>
+      <path d="M 430 130 L 450 130" stroke="#4A90E2" stroke-width="1" marker-end="url(#aa3)"/>
+      <path d="M 580 115 L 600 102" stroke="#4A90E2" stroke-width="1" marker-end="url(#aa3)"/>
+      <path d="M 580 145 L 600 155" stroke="#4A90E2" stroke-width="1" marker-end="url(#aa3)"/>
+      <path d="M 680 102 L 700 125" stroke="#6BA8F0" stroke-width="1" marker-end="url(#aa3)"/>
+      <path d="M 680 155 L 700 135" stroke="#6BA8F0" stroke-width="1" marker-end="url(#aa3)"/>
+      <text x="400" y="245" font-family="JetBrains Mono,monospace" font-size="10" fill="#8B95A8" text-anchor="middle">VOICE → WHISPER → EMBED → FAISS → GROUNDED LLM → TTS → VOICE</text>
+    </svg>
+  </div>
+
+  <section class="case-section">
+    <h2><span class="num">01</span>The problem</h2>
+    <p>Namo IT's internal document collections are large and keep growing — specs, contracts, standard operating procedures, product documentation. The people who need information inside those PDFs are rarely the people who wrote them, so finding the right paragraph is the actual bottleneck.</p>
+    <p>A chatbot was the natural interface, but with two non-negotiables: it had to <strong>only answer from the documents</strong> — a confident-sounding hallucination here could get into a decision or into a reply to a client — and it had to be <strong>accessible by voice</strong>, including for users who do not primarily speak English.</p>
+  </section>
+
+  <section class="case-section">
+    <h2><span class="num">02</span>What I built</h2>
+    <ul>
+      <li><strong>FAISS vector store</strong> with Ollama embeddings (<code style="color:var(--accent-hi)">nomic-embed-text</code>). FAISS gives fast exact or approximate similarity search locally, with no third-party vector DB to manage.</li>
+      <li><strong>Per-PDF indexes cached on disk.</strong> First ingest of a document builds its index; subsequent loads deserialise straight from disk. No re-embedding on restart.</li>
+      <li><strong>Local Qwen2</strong> for generation, running via Ollama. Keeping everything on-premises matters for a document store that contains client material.</li>
+      <li><strong>Strict grounded prompting.</strong> The model is instructed, in the system prompt and reinforced by the retrieval context, to answer only from retrieved passages. When the context does not support an answer, it returns a short <code style="color:var(--danger)">"Don't Known"</code> rather than guessing.</li>
+      <li><strong>Voice in:</strong> <code style="color:var(--accent-hi)">faster-whisper</code> handles speech-to-text, auto-detects the input language, and translates spoken input to English before retrieval — so a Hindi or Telugu question searches the same English index as an English one.</li>
+      <li><strong>Voice out:</strong> the browser's native SpeechSynthesis API handles playback where available; <code style="color:var(--accent-hi)">gTTS</code> on the server is the fallback when it isn't.</li>
+      <li><strong>FastAPI backend + vanilla JS frontend.</strong> No framework bloat; the chat page is a single HTML file wired to a small set of endpoints.</li>
+    </ul>
+    <div class="callout">
+      <div class="c-label">// design principle</div>
+      <p>Grounding is not a prompt — it is an architecture. The retrieval layer decides what the model is allowed to see. The prompt reinforces the rule. Both have to agree for the guarantee to hold.</p>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <h2><span class="num">03</span>Why "Don't Known"</h2>
+    <p>The refusal string is slightly unusual — the model answers with <em>"Don't Known"</em> when it cannot ground an answer. Two reasons that spelling stuck.</p>
+    <p>First, it's distinctive. Downstream code and users can detect refusals reliably without regex gymnastics across "I don't know", "I'm not sure", "insufficient context", and the long list of other polite hedges a model might wander into.</p>
+    <p>Second, it reinforces to the user that the <em>system</em> is refusing — not that the information doesn't exist. A refusal here means "not in these documents", which is a different kind of answer than "nobody knows".</p>
+  </section>
+
+  <section class="case-section">
+    <h2><span class="num">04</span>What came out of it</h2>
+    <ul>
+      <li><strong>Grounded Q&amp;A over PDF collections</strong> where every reply is backed by a retrieved passage, and out-of-context questions produce a clean refusal instead of a plausible fabrication.</li>
+      <li><strong>Multi-lingual voice input</strong> — the user speaks in whichever language is comfortable; the system handles translation on the way in.</li>
+      <li><strong>Fast reload via disk cache</strong> — per-PDF FAISS indexes mean cold starts do not re-embed the corpus.</li>
+      <li><strong>Local inference end-to-end</strong> — no documents or embeddings leave the machine the system runs on.</li>
+    </ul>
+  </section>
+
+  <section class="case-section">
+    <h2><span class="num">05</span>Tech stack</h2>
+    <div class="tech-grid">
+      <span class="tech-item">Python</span>
+      <span class="tech-item">FastAPI</span>
+      <span class="tech-item">LangChain</span>
+      <span class="tech-item">FAISS</span>
+      <span class="tech-item">Ollama</span>
+      <span class="tech-item">Qwen2</span>
+      <span class="tech-item">nomic-embed-text</span>
+      <span class="tech-item">faster-whisper</span>
+      <span class="tech-item">gTTS</span>
+      <span class="tech-item">Vanilla JS (chat UI)</span>
+    </div>
+    <p style="margin-top:1rem;color:var(--muted);font-size:.9rem">The codebase is private (client IP), so I can't link out to the source. Happy to walk through the architecture in interview.</p>
+  </section>
+
+  <section class="case-section">
+    <h2><span class="num">06</span>What I took away</h2>
+    <ul>
+      <li><strong>Refusal is a feature, not a bug.</strong> A chatbot that says "not in these documents" earns trust that a chatbot that guesses never does.</li>
+      <li><strong>Caching the embedding layer changes the UX.</strong> Users will tolerate a slow first ingest; they will not tolerate a slow second visit.</li>
+      <li><strong>Voice translation at the edge</strong> moves the multilingual problem out of the retrieval layer and into a single translation step. The vector store stays simple.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <a href="index.html">← portfolio</a> · <a href="index.html#contact">get in touch</a> · <a href="vaishnavi_kanduri_cv.pdf" download>download CV</a>
+  </div>
+</footer>
+
+</body>
+</html>
