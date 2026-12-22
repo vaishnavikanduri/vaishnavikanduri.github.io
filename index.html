@@ -310,25 +310,10 @@ body.light {
       width: 100%;
       height: auto;
       display: block;
-      max-height: 110px;
-    }
-    .hero::after {
-      content: "";
-      position: absolute; inset: 0;
-      background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--text) 10%, transparent) 1px, transparent 0);
-      background-size: 28px 28px;
-      mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
-      pointer-events: none;
-      animation: dotDrift 55s linear infinite;
-      z-index: 0;
+      max-height: 150px;
     }
     .hero::before { z-index: 0; }
     .hero .container { position: relative; z-index: 1; }
-    @keyframes dotDrift {
-      from { background-position: 0 0; }
-      to   { background-position: 28px 28px; }
-    }
     .tech-pill {
       font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
       padding: 0.25rem 0.55rem;
@@ -597,6 +582,94 @@ body.light {
     }
 
     @media (max-width: 640px) { .nav-links { display: none; } }
+
+    /* Command K palette */
+    .cmdk-trigger {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 5px 9px; margin-right: 0.5rem;
+      border: 1px solid var(--line); border-radius: 6px;
+      background: transparent; color: var(--muted);
+      cursor: pointer; transition: all 0.2s ease;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .cmdk-trigger:hover { border-color: var(--accent); color: var(--accent); }
+    .cmdk-trigger kbd { font-size: 0.72rem; background: transparent; border: none; padding: 0; font-family: inherit; color: inherit; }
+    @media (max-width: 760px) { .cmdk-trigger { display: none; } }
+
+    .cmdk-backdrop {
+      position: fixed; inset: 0;
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+      z-index: 1000;
+      display: flex; align-items: flex-start; justify-content: center;
+      padding-top: 15vh;
+      animation: cmdkFade 0.15s ease-out;
+    }
+    .cmdk-backdrop[hidden] { display: none; }
+    @keyframes cmdkFade { from { opacity: 0; } to { opacity: 1; } }
+    .cmdk {
+      width: 90%; max-width: 560px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      box-shadow: 0 25px 60px -20px rgba(0,0,0,.5), 0 0 0 1px color-mix(in srgb, var(--accent) 15%, transparent);
+      overflow: hidden;
+      animation: cmdkPop 0.18s cubic-bezier(0.22,1,0.36,1);
+    }
+    @keyframes cmdkPop { from { transform: translateY(-6px) scale(.98); opacity: .8; } to { transform: translateY(0) scale(1); opacity: 1; } }
+    .cmdk-input-row {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .cmdk-icon { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-size: 0.95rem; }
+    .cmdk-input {
+      flex: 1; background: transparent; border: none; outline: none;
+      color: var(--text); font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
+    }
+    .cmdk-input::placeholder { color: var(--soft); }
+    .cmdk-esc {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+      padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px;
+      color: var(--muted); background: var(--surface-2);
+    }
+    .cmdk-list {
+      list-style: none; padding: 0.4rem 0; margin: 0;
+      max-height: 55vh; overflow-y: auto;
+    }
+    .cmdk-list li {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.6rem 1rem; cursor: pointer;
+      font-size: 0.88rem; color: var(--text);
+    }
+    .cmdk-list li .cmdk-cat {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+      color: var(--soft); text-transform: uppercase; letter-spacing: 0.08em;
+      margin-left: auto;
+    }
+    .cmdk-list li[aria-selected="true"], .cmdk-list li:hover {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      color: var(--accent);
+    }
+    .cmdk-list li[aria-selected="true"] .cmdk-cat, .cmdk-list li:hover .cmdk-cat { color: var(--accent); }
+    .cmdk-empty {
+      padding: 1.5rem 1rem; text-align: center;
+      color: var(--soft); font-size: 0.85rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .cmdk-footer {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      padding: 0.55rem 1rem; border-top: 1px solid var(--line);
+      font-size: 0.7rem; color: var(--soft);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .cmdk-footer kbd {
+      background: var(--surface-2); color: var(--muted);
+      border: 1px solid var(--line); border-radius: 3px;
+      padding: 1px 4px; font-size: 0.68rem; margin-right: 2px;
+      font-family: inherit;
+    }
   </style>
 </head>
 <body class="light">
@@ -615,6 +688,7 @@ body.light {
  <li><a href="resume.html">Resume</a></li>
 <li><a href="#contact">Contact</a></li>
 </ul>
+      <button class="cmdk-trigger" id="cmdkTrigger" aria-label="Open command menu"><kbd>⌘</kbd><kbd>K</kbd></button>
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
         <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="4"/>
@@ -1219,7 +1293,112 @@ setInterval(updateTime, 60000);
       });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Job 5: Command K palette
+    (function() {
+      const backdrop = document.getElementById('cmdkBackdrop');
+      const input = document.getElementById('cmdkInput');
+      const list = document.getElementById('cmdkList');
+      const trigger = document.getElementById('cmdkTrigger');
+      if (!backdrop || !input || !list) return;
+
+      const commands = [
+        { label: 'Home', cat: 'Section', run: () => location.hash = '#home' },
+        { label: 'About', cat: 'Section', run: () => location.hash = '#about' },
+        { label: 'Hire me', cat: 'Section', run: () => location.hash = '#hire-me' },
+        { label: 'Method', cat: 'Section', run: () => location.hash = '#method' },
+        { label: 'Projects', cat: 'Section', run: () => location.hash = '#projects' },
+        { label: 'Skills', cat: 'Section', run: () => location.hash = '#skills' },
+        { label: 'Contact', cat: 'Section', run: () => location.hash = '#contact' },
+        { label: 'Resume', cat: 'Page', run: () => location.href = 'resume.html' },
+        { label: 'Download CV (PDF)', cat: 'Action', run: () => location.href = 'vaishnavi_kanduri_cv.pdf' },
+        { label: 'Intracranial Aneurysm Segmentation', cat: 'Project', run: () => location.hash = '#projects' },
+        { label: 'Sales Data Analysis & LLM Agent', cat: 'Project', run: () => location.hash = '#projects' },
+        { label: 'RAG Chatbot with Voice I/O', cat: 'Project', run: () => location.hash = '#projects' },
+        { label: 'Multi-Modal Flood Detection', cat: 'Project', run: () => window.open('https://github.com/vaishnavikanduri/MultiModal-Flood-Classification-using-DL','_blank') },
+        { label: 'Music Genre Classification', cat: 'Project', run: () => window.open('https://github.com/vaishnavikanduri/music-genre-classification','_blank') },
+        { label: 'House Price Prediction', cat: 'Project', run: () => location.hash = '#projects' },
+        { label: 'UK Procurement Spend Analytics', cat: 'Project', run: () => window.open('https://uk-procurement-spend.streamlit.app','_blank') },
+        { label: 'Email Vaishnavi', cat: 'Action', run: () => location.href = 'mailto:vaishnavikanduri30@gmail.com' },
+        { label: 'GitHub', cat: 'Link', run: () => window.open('https://github.com/vaishnavikanduri','_blank') },
+        { label: 'LinkedIn', cat: 'Link', run: () => window.open('https://www.linkedin.com/in/vaishnavi-kanduri-341183207/','_blank') },
+        { label: 'Hugging Face', cat: 'Link', run: () => window.open('https://huggingface.co/vaishnavikanduri','_blank') },
+        { label: 'Toggle theme', cat: 'Action', run: () => document.getElementById('themeToggle').click() },
+      ];
+
+      let selected = 0;
+      let filtered = commands;
+
+      function render() {
+        list.innerHTML = '';
+        if (filtered.length === 0) {
+          const e = document.createElement('div');
+          e.className = 'cmdk-empty'; e.textContent = 'No matches';
+          list.appendChild(e); return;
+        }
+        filtered.forEach((cmd, i) => {
+          const li = document.createElement('li');
+          li.setAttribute('aria-selected', i === selected ? 'true' : 'false');
+          const l = document.createElement('span'); l.textContent = cmd.label;
+          const c = document.createElement('span'); c.className = 'cmdk-cat'; c.textContent = cmd.cat;
+          li.appendChild(l); li.appendChild(c);
+          li.addEventListener('click', () => { close(); cmd.run(); });
+          li.addEventListener('mouseenter', () => { selected = i; updateSel(); });
+          list.appendChild(li);
+        });
+      }
+      function updateSel() {
+        [...list.children].forEach((el, i) => {
+          if (el.setAttribute) el.setAttribute('aria-selected', i === selected ? 'true' : 'false');
+        });
+        const sel = list.children[selected];
+        if (sel && sel.scrollIntoView) sel.scrollIntoView({ block: 'nearest' });
+      }
+      function filter(q) {
+        const query = q.toLowerCase().trim();
+        filtered = query ? commands.filter(c => c.label.toLowerCase().includes(query) || c.cat.toLowerCase().includes(query)) : commands;
+        selected = 0; render();
+      }
+      function open() {
+        backdrop.hidden = false; input.value = ''; filter('');
+        setTimeout(() => input.focus(), 10);
+      }
+      function close() { backdrop.hidden = true; }
+
+      if (trigger) trigger.addEventListener('click', open);
+      backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); });
+      input.addEventListener('input', (e) => filter(e.target.value));
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); selected = Math.min(selected + 1, filtered.length - 1); updateSel(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); selected = Math.max(selected - 1, 0); updateSel(); }
+        else if (e.key === 'Enter' && filtered[selected]) { close(); filtered[selected].run(); }
+        else if (e.key === 'Escape') close();
+      });
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          backdrop.hidden ? open() : close();
+        } else if (e.key === 'Escape' && !backdrop.hidden) { close(); }
+      });
+    })();
   </script>
+
+  <!-- Command K palette -->
+  <div class="cmdk-backdrop" id="cmdkBackdrop" hidden>
+    <div class="cmdk" role="dialog" aria-label="Command menu">
+      <div class="cmdk-input-row">
+        <span class="cmdk-icon">&gt;</span>
+        <input class="cmdk-input" id="cmdkInput" placeholder="Jump to section, project, or action..." autocomplete="off" spellcheck="false"/>
+        <span class="cmdk-esc">ESC</span>
+      </div>
+      <ul class="cmdk-list" id="cmdkList"></ul>
+      <div class="cmdk-footer">
+        <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+        <span><kbd>&crarr;</kbd> select</span>
+        <span><kbd>esc</kbd> close</span>
+      </div>
+    </div>
+  </div>
 
 </body>
 </html>
