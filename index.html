@@ -123,9 +123,14 @@ body.light {
     }
     .status-dot {
       width: 7px; height: 7px; background: var(--accent); border-radius: 50%;
-      animation: pulse 2.5s ease-in-out infinite;
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
+      animation: pulseDot 2.2s ease-out infinite;
     }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    @keyframes pulseDot {
+      0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+      70%  { box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 0%, transparent); }
+      100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); }
+    }
 
     .hero h1 {
       font-family: 'Fraunces', serif; font-weight: 500;
@@ -314,6 +319,17 @@ body.light {
   line-height: 1.7;
 }
 .about-text p:last-child { margin-bottom: 0; }
+.about-text p.about-lead {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--text);
+  line-height: 1.5;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
 .about-text strong {
   color: var(--text);
   font-weight: 500;
@@ -566,8 +582,7 @@ body.light {
       <h1>Vaishnavi Kanduri.</h1>
 <p class="role">MSc AI Graduate · <span class="accent">University of Southampton</span></p>
 <p class="lead">
-  Building production-ready machine learning models, deep learning
-  architectures, and data-driven solutions.
+  Grounded AI. End-to-end. No wishful thinking.<span class="caret"></span>
 </p>
       <div class="ctas">
         <a href="#contact" class="btn btn-primary">Get in touch →</a>
@@ -585,6 +600,7 @@ body.light {
 
       <div class="about-grid reveal">
         <div class="about-text">
+          <p class="about-lead">I find why models fail — then fix the data, not just the model.</p>
           <p>
             I completed my <strong>MSc in Artificial Intelligence at the University of Southampton</strong>,
             where the curriculum took the field seriously from both directions — the
