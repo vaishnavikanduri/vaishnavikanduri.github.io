@@ -257,8 +257,6 @@ body.light {
     }
     @keyframes blink { 50% { opacity: 0; } }
 
-    #projects, #skills { border-top: 1px solid var(--line); }
-
     /* 7. PROJECTS GRID */
     .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
     @media (max-width: 900px) { .projects { grid-template-columns: 1fr 1fr; } }
@@ -991,6 +989,34 @@ body.light {
     <span class="pill">Speech-to-Text / TTS</span>
     <span class="pill">Dashboard Development</span>
   </div>
+</div>
+
+<div class="skill-group">
+  <div class="skill-label"><span class="amber">governance &amp; docs</span><span class="comment">// trust &amp; traceability</span></div>
+  <div class="pills">
+    <span class="pill">Data Integrity &amp; Security Standards</span>
+    <span class="pill">Workflow Documentation</span>
+    <span class="pill">Stakeholder Reporting</span>
+  </div>
+</div>
+
+<div class="skill-group">
+  <div class="skill-label"><span class="sage">consulting</span><span class="comment">// how I think</span></div>
+  <div class="pills">
+    <span class="pill">Hypothesis-driven Analysis</span>
+    <span class="pill">Problem Structuring</span>
+    <span class="pill">Data Storytelling</span>
+  </div>
+</div>
+
+<div class="skill-group">
+  <div class="skill-label"><span class="pink">professional</span><span class="comment">// how I show up</span></div>
+  <div class="pills">
+    <span class="pill">Analytical Thinking</span>
+    <span class="pill">Structured Problem-solving</span>
+    <span class="pill">Stakeholder Communication</span>
+    <span class="pill">Teamwork</span>
+  </div>
 </div>  
 
           <div class="prompt-line" style="margin-top:1.5rem; margin-bottom:0;">
@@ -1311,8 +1337,8 @@ setInterval(updateTime, 60000);
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-    // Job 5: Command K palette
-    (function() {
+    // Job 5: Command K palette (deferred: modal HTML sits after this script)
+    function initCmdK() {
       const backdrop = document.getElementById('cmdkBackdrop');
       const input = document.getElementById('cmdkInput');
       const list = document.getElementById('cmdkList');
@@ -1397,7 +1423,12 @@ setInterval(updateTime, 60000);
           backdrop.hidden ? open() : close();
         } else if (e.key === 'Escape' && !backdrop.hidden) { close(); }
       });
-    })();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initCmdK);
+    } else {
+      initCmdK();
+    }
   </script>
 
   <!-- Command K palette -->
