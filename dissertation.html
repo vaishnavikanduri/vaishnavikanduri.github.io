@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aneurysm Segmentation — Vaishnavi Kanduri</title>
-<meta name="description" content="MSc dissertation case study: vessel-specific intracranial aneurysm segmentation in CTA and MRA using 3D U-Net, toward the TopAneu 2026 challenge.">
+<meta name="description" content="MSc dissertation case study: vessel-specific intracranial aneurysm segmentation in CTA and MRA using a 3D U-Net built from scratch, toward the TopAneu 2026 challenge.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -47,10 +47,13 @@ body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(
 .result-tile{padding:1.5rem;background:var(--surface);border:1px solid var(--line);border-radius:10px}
 .result-tile .r-label{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--soft);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}
 .result-tile .r-value{font-family:'Fraunces',serif;font-size:1.75rem;font-weight:500;color:var(--text);line-height:1}
+.result-tile .r-value.success{color:var(--success)}
 .result-tile .r-value .unit{font-size:.8rem;color:var(--muted);margin-left:.4rem;font-family:'Inter',sans-serif;font-weight:400}
 .result-tile .r-note{font-size:.82rem;color:var(--muted);margin-top:.5rem}
 .callout{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);padding:1.25rem 1.5rem;border-radius:0 10px 10px 0;margin:1.5rem 0}
+.callout.warn{border-left-color:var(--secondary)}
 .callout .c-label{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}
+.callout.warn .c-label{color:var(--secondary)}
 .callout p{margin-bottom:0;font-size:.95rem}
 .tech-grid{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
 .tech-item{font-family:'JetBrains Mono',monospace;font-size:.78rem;padding:.4rem .85rem;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;color:var(--text)}
@@ -71,12 +74,12 @@ body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(
   <header class="case-hero">
     <div class="case-crumb">// case study · 01 · msc dissertation</div>
     <h1 class="case-title">Vessel-Specific Intracranial Aneurysm Segmentation in CTA and MRA</h1>
-    <p class="case-sub">Building a reproducible 3D U-Net baseline for multi-centre angiography data, toward the TopAneu 2026 challenge.</p>
+    <p class="case-sub">A 3D U-Net built from scratch — 16.5M parameters, instance normalisation, combined Dice + binary cross-entropy loss — trained on multi-centre CT and MR angiography toward the TopAneu 2026 challenge.</p>
     <div class="case-meta">
       <span class="meta-chip accent">MSc Dissertation</span>
       <span class="meta-chip">University of Southampton</span>
       <span class="meta-chip">2026</span>
-      <span class="meta-chip">PyTorch · 3D U-Net · nnU-Net</span>
+      <span class="meta-chip">PyTorch · 3D U-Net · 16.5M params</span>
     </div>
   </header>
 
@@ -85,40 +88,33 @@ body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(
       <defs>
         <marker id="aa1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6BA8F0"/></marker>
       </defs>
-      <!-- Encoder -->
       <rect x="80" y="70" width="36" height="120" fill="#1A2645" stroke="#4A90E2" stroke-width="1.2"/>
       <rect x="128" y="85" width="34" height="90" fill="#1A2645" stroke="#4A90E2" stroke-width="1.2"/>
       <rect x="174" y="100" width="32" height="60" fill="#1A2645" stroke="#4A90E2" stroke-width="1.2"/>
-      <!-- Bottleneck -->
       <rect x="220" y="115" width="30" height="30" fill="#4A90E2" opacity=".5" stroke="#6BA8F0" stroke-width="1.8"/>
-      <!-- Decoder -->
       <rect x="264" y="100" width="32" height="60" fill="#1A2645" stroke="#4A90E2" stroke-width="1.2"/>
       <rect x="308" y="85" width="34" height="90" fill="#1A2645" stroke="#4A90E2" stroke-width="1.2"/>
       <rect x="354" y="70" width="36" height="120" fill="#1A2645" stroke="#4A90E2" stroke-width="1.2"/>
-      <!-- Skip connections -->
       <path d="M 98 70 Q 235 20 372 70" stroke="#4A90E2" stroke-width="1" fill="none" stroke-dasharray="4 4" opacity=".55"/>
       <path d="M 145 85 Q 235 35 325 85" stroke="#4A90E2" stroke-width="1" fill="none" stroke-dasharray="4 4" opacity=".55"/>
       <path d="M 190 100 Q 235 55 280 100" stroke="#4A90E2" stroke-width="1" fill="none" stroke-dasharray="4 4" opacity=".55"/>
-      <!-- Input -->
       <rect x="20" y="100" width="42" height="60" rx="3" fill="#0F1A35" stroke="#6BA8F0" stroke-width="1.2"/>
       <text x="41" y="135" font-family="JetBrains Mono,monospace" font-size="10" fill="#E8EEF8" text-anchor="middle">CTA</text>
       <text x="41" y="148" font-family="JetBrains Mono,monospace" font-size="10" fill="#E8EEF8" text-anchor="middle">MRA</text>
       <path d="M 62 130 L 80 130" stroke="#4A90E2" stroke-width="1" marker-end="url(#aa1)"/>
-      <!-- Output -->
       <rect x="408" y="100" width="42" height="60" rx="3" fill="#0F1A35" stroke="#6BA8F0" stroke-width="1.2"/>
       <text x="429" y="135" font-family="JetBrains Mono,monospace" font-size="10" fill="#E8EEF8" text-anchor="middle">Mask</text>
       <path d="M 390 130 L 408 130" stroke="#4A90E2" stroke-width="1" marker-end="url(#aa1)"/>
-      <!-- Right side: metrics -->
       <line x1="500" y1="40" x2="500" y2="220" stroke="#2A3A5C" stroke-width="1" stroke-dasharray="4 4"/>
       <text x="530" y="60" font-family="JetBrains Mono,monospace" font-size="11" fill="#8B95A8" letter-spacing="2">RESULTS</text>
-      <text x="530" y="90" font-family="Fraunces,serif" font-size="26" fill="#6BA8F0" font-weight="500">0.619</text>
+      <text x="530" y="90" font-family="Fraunces,serif" font-size="26" fill="#6BA8F0" font-weight="500">0.62</text>
       <text x="610" y="90" font-family="JetBrains Mono,monospace" font-size="10" fill="#B4BECA">test dice</text>
-      <text x="530" y="118" font-family="JetBrains Mono,monospace" font-size="10" fill="#8B95A8">95% CI 0.510 — 0.720</text>
-      <text x="530" y="150" font-family="Fraunces,serif" font-size="18" fill="#82C97E" font-weight="500">≈ Expert agreement</text>
-      <text x="530" y="168" font-family="JetBrains Mono,monospace" font-size="10" fill="#8B95A8">ADAM Dice 0.63</text>
-      <text x="530" y="200" font-family="JetBrains Mono,monospace" font-size="10" fill="#E8B86B">input composition</text>
-      <text x="530" y="214" font-family="JetBrains Mono,monospace" font-size="10" fill="#8B95A8">&gt; voxel resolution</text>
-      <text x="235" y="245" font-family="JetBrains Mono,monospace" font-size="11" fill="#8B95A8" text-anchor="middle">3D U-NET · ENCODER / DECODER WITH SKIP CONNECTIONS</text>
+      <text x="530" y="118" font-family="JetBrains Mono,monospace" font-size="10" fill="#8B95A8">95% CI 0.51 — 0.72</text>
+      <text x="530" y="150" font-family="Fraunces,serif" font-size="18" fill="#82C97E" font-weight="500">+ 0.13 Dice</text>
+      <text x="530" y="168" font-family="JetBrains Mono,monospace" font-size="10" fill="#8B95A8">from narrowing FOV</text>
+      <text x="530" y="200" font-family="JetBrains Mono,monospace" font-size="10" fill="#E8B86B">3 phantom aneurysms</text>
+      <text x="530" y="214" font-family="JetBrains Mono,monospace" font-size="10" fill="#8B95A8">found &amp; fixed in pre-proc</text>
+      <text x="235" y="245" font-family="JetBrains Mono,monospace" font-size="11" fill="#8B95A8" text-anchor="middle">3D U-NET · 16.5M PARAMS · INSTANCE NORM · DICE + BCE LOSS</text>
     </svg>
   </div>
 
@@ -130,13 +126,14 @@ body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(
   </section>
 
   <section class="case-section">
-    <h2><span class="num">02</span>What I did</h2>
-    <p>I built a reproducible <strong>3D U-Net baseline</strong> trained on multi-centre angiography data, and then ran a factorial study to understand which design choices actually moved the needle.</p>
+    <h2><span class="num">02</span>What I built</h2>
+    <p>A <strong>3D U-Net from scratch — 16.5M parameters</strong>, instance normalisation on every block, trained with a <strong>combined Dice + binary cross-entropy loss</strong> to attack the extreme class imbalance from two directions at once. Then a controlled <strong>2×2 factorial study</strong> to understand which design choices actually moved the needle.</p>
     <ul>
       <li><strong>Patient-level splits.</strong> Not scan-level. Letting slices from the same patient leak between train and test inflates metrics and produces a model that memorises patients rather than learning aneurysms.</li>
-      <li><strong>Factorial study</strong> comparing two things people assume matter: input composition (what modalities and context the model sees) versus voxel resolution (how fine the sampling is).</li>
-      <li><strong>Loss function experiments.</strong> Tried focal loss and class reweighting on top of the baseline, both of which are the standard moves for class imbalance.</li>
-      <li><strong>Evaluation with confidence intervals</strong>, not just a point Dice. Visual inspection of failure cases alongside the numbers.</li>
+      <li><strong>Loss function.</strong> Dice on its own is unstable when the positive class is tiny; BCE on its own overwhelms the signal with background. Combining them gets the benefits of both — a stable gradient early, a shape-sensitive objective later.</li>
+      <li><strong>2×2 factorial study</strong> on the two things people assume matter: <em>input field of view</em> (how much vessel context the model sees around a candidate region) versus <em>voxel resolution</em> (how fine the sampling is).</li>
+      <li><strong>Loss-function experiments.</strong> Tested focal loss and positive-class weighting against the baseline — both are the standard moves for class imbalance.</li>
+      <li><strong>Held-out test set opened once.</strong> Confidence intervals, not just a point Dice. Visual inspection of failure cases alongside the numbers.</li>
     </ul>
     <div class="callout">
       <div class="c-label">// design principle</div>
@@ -145,48 +142,60 @@ body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(
   </section>
 
   <section class="case-section">
-    <h2><span class="num">03</span>Results</h2>
-    <div class="result-grid">
-      <div class="result-tile">
-        <div class="r-label">test dice</div>
-        <div class="r-value">0.619</div>
-        <div class="r-note">95% CI 0.510 – 0.720</div>
-      </div>
-      <div class="result-tile">
-        <div class="r-label">benchmark context</div>
-        <div class="r-value">≈ 0.63<span class="unit">ADAM</span></div>
-        <div class="r-note">Comparable to expert inter-rater agreement</div>
-      </div>
-    </div>
-    <p>The baseline landed in the same neighbourhood as published expert agreement on ADAM (Dice 0.63), which is the honest ceiling for this kind of task — radiologists themselves disagree at that level.</p>
-    <p>The factorial study produced the result I did <em>not</em> expect: <strong>input composition outweighed voxel resolution</strong> for ROI-based segmentation. Spending compute on higher-resolution inputs was not where the gains lived; getting the modality mix right was. That finding also overturned the project's own initial reading of its strongest result — an early version attributed the win to resolution, and the full study showed the attribution was wrong.</p>
-    <div class="callout">
-      <div class="c-label">// honest finding</div>
-      <p>Focal loss and class reweighting — the canonical fixes for class imbalance — <strong>did not beat the baseline</strong>. I reported this clearly. Reporting what did not work is just as informative as reporting what did, and quietly dropping it would have made the work less useful to the next person building on it.</p>
+    <h2><span class="num">03</span>The bug I caught in the data</h2>
+    <p>Mid-project, a sanity check on the pre-processed labels turned up something odd — the connected-component counts didn't match the source. Three aneurysms showed up in my processed volumes that <strong>weren't in the original annotation</strong>.</p>
+    <p>Tracing it back, the culprit was in the connected-component labelling step in pre-processing: a boundary condition was over-merging adjacent components in one direction and incorrectly splitting a single lesion into fragments the pipeline then treated as separate aneurysms. Not a modelling bug — a <em>data pipeline</em> bug, the kind that quietly contaminates everything downstream and never shows up as a stack trace.</p>
+    <div class="callout warn">
+      <div class="c-label">// the lesson</div>
+      <p>I would never have seen this from training curves. The only way it surfaced was by writing a check that compared post-processing outputs against source labels and actually looking at the output when they disagreed. Metrics in isolation would have told me nothing was wrong — my model was happily learning three aneurysms that didn't exist.</p>
     </div>
   </section>
 
   <section class="case-section">
-    <h2><span class="num">04</span>Tech stack</h2>
+    <h2><span class="num">04</span>Results</h2>
+    <div class="result-grid">
+      <div class="result-tile">
+        <div class="r-label">test dice</div>
+        <div class="r-value">0.62</div>
+        <div class="r-note">95% CI 0.51 – 0.72 · comparable to expert inter-rater agreement on ADAM (0.63)</div>
+      </div>
+      <div class="result-tile">
+        <div class="r-label">factorial effect size</div>
+        <div class="r-value success">+ 0.13<span class="unit">Dice</span></div>
+        <div class="r-note">from narrowing field of view; finer voxel resolution slightly reduced Dice</div>
+      </div>
+    </div>
+    <p>The baseline landed in the same neighbourhood as published expert inter-rater agreement on the ADAM dataset (Dice 0.63), which is the honest ceiling for this task — radiologists themselves disagree at that level.</p>
+    <p>The 2×2 factorial produced the result I did <em>not</em> expect. <strong>Narrowing the field of view raised Dice by 0.13</strong> — a big, unambiguous effect. <strong>Finer voxel resolution slightly reduced Dice</strong>, which runs against the common assumption that more spatial detail is always better. For this task, concentrating the model's attention on the vessel region mattered more than seeing it in higher resolution.</p>
+    <div class="callout">
+      <div class="c-label">// honest finding</div>
+      <p>Focal loss and positive-class weighting — the canonical fixes for class imbalance — <strong>did not beat the baseline</strong>. I reported this clearly. Reporting what did not work is just as informative as reporting what did, and quietly dropping it would have made the work less useful to the next person building on it.</p>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <h2><span class="num">05</span>Tech stack</h2>
     <div class="tech-grid">
       <span class="tech-item">Python</span>
       <span class="tech-item">PyTorch</span>
-      <span class="tech-item">3D U-Net</span>
+      <span class="tech-item">3D U-Net (from scratch)</span>
+      <span class="tech-item">Instance Normalisation</span>
+      <span class="tech-item">Dice + BCE Loss</span>
       <span class="tech-item">nnU-Net</span>
       <span class="tech-item">CUDA</span>
       <span class="tech-item">NIfTI / SimpleITK</span>
-      <span class="tech-item">Rasterio</span>
       <span class="tech-item">Weights &amp; Biases</span>
     </div>
   </section>
 
   <section class="case-section">
-    <h2><span class="num">05</span>What I took away</h2>
-    <p>Three things I'll carry into the next medical imaging project.</p>
+    <h2><span class="num">06</span>What I took away</h2>
+    <p>Four things I'll carry into the next medical imaging project.</p>
     <ul>
       <li><strong>Patient-level splits matter more than clever losses.</strong> Fixing the data split is a bigger lever than any loss-function trick.</li>
-      <li><strong>Input composition is a first-class design decision.</strong> Not a preprocessing afterthought.</li>
-      <li><strong>Ceiling awareness.</strong> When the expert ceiling is 0.63 Dice, chasing 0.80 isn't a goal, it's a signal of something wrong with how you're measuring.</li>
+      <li><strong>Field of view is a first-class design decision.</strong> Not a preprocessing afterthought. On this problem it outweighed voxel resolution by a mile.</li>
+      <li><strong>Check your pre-processing against the source.</strong> A bug that invents three aneurysms will train happily and never show up on a training curve. Writing the comparison script is cheap; not writing it is how downstream contamination starts.</li>
+      <li><strong>Ceiling awareness.</strong> When the expert ceiling is 0.63 Dice, chasing 0.80 isn't a goal — it's a signal that something is wrong with how you're measuring.</li>
     </ul>
   </section>
 </main>
