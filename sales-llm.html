@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sales Analytics &amp; LLM Agent — Vaishnavi Kanduri</title>
 <meta name="description" content="Namo IT Solutions case study: a function-calling LLM agent over sales data, plus Decision Trees for profitability, K-Means segmentation, and SARIMAX forecasting.">
@@ -9,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#060E1C;--surface:#0F1A35;--surface-2:#1A2645;--line:#2A3A5C;--text:#E8EEF8;--text-dim:#B4BECA;--muted:#8B95A8;--soft:#5E6A82;--accent:#4A90E2;--accent-hi:#6BA8F0;--secondary:#E8B86B;--success:#82C97E}
+:root{--bg:#FAFBFC;--surface:#FFFFFF;--surface-2:#F0F3F7;--line:#D5DCE5;--line-strong:#B4BECA;--text:#0A1628;--text-dim:#3D5278;--muted:#5E6A82;--soft:#8B95A8;--accent:#2E6BC4;--accent-hi:#4A90E2;--secondary:#B8822F;--success:#5A9856;--danger:#C25050}:root[data-theme="dark"]{--bg:#060E1C;--surface:#0F1A35;--surface-2:#1A2645;--line:#2A3A5C;--line-strong:#3D5278;--text:#E8EEF8;--text-dim:#B4BECA;--muted:#8B95A8;--soft:#5E6A82;--accent:#4A90E2;--accent-hi:#6BA8F0;--secondary:#E8B86B;--success:#82C97E;--danger:#E36B6B}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -52,13 +53,18 @@ body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(
 .footer{padding:3rem 0;border-top:1px solid var(--line);margin-top:4rem;text-align:center;font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--soft)}
 .footer a{color:var(--accent);margin:0 .5rem}
 </style>
+<style>
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--text-dim);font-size:.95rem;cursor:pointer;transition:all .2s ease;flex-shrink:0;font-family:inherit;line-height:1}
+.theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.nav-right{display:flex;align-items:center;gap:.6rem}
+</style>
 </head>
 <body>
 
 <nav class="nav">
   <div class="nav-inner">
     <a href="index.html" class="logo"><span class="mark">~/</span>vaishnavi</a>
-    <a href="index.html#projects" class="back-link">← back to work</a>
+    <div class="nav-right"><button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark"></button><a href="index.html#projects" class="back-link">← back to work</a></div>
   </div>
 </nav>
 
@@ -195,5 +201,6 @@ body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(
   </div>
 </footer>
 
+<script>(function(){var btn=document.getElementById('themeToggle');if(!btn)return;function setIcon(){btn.textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀':'☾';}setIcon();btn.addEventListener('click',function(){var html=document.documentElement;var isDark=html.getAttribute('data-theme')==='dark';if(isDark){html.removeAttribute('data-theme');try{localStorage.setItem('theme','light');}catch(e){}}else{html.setAttribute('data-theme','dark');try{localStorage.setItem('theme','dark');}catch(e){}}setIcon();});})();</script>
 </body>
 </html>
